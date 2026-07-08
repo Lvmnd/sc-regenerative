@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stem Cell & Regenerative Medicine Quiz – 1st Year College Students</title>
+  <style>
+    :root{--primary:#0d7c6c;--primary-dark:#065a4e;--primary-light:#e0f5f1;--primary-glow:rgba(13,124,108,0.15);--accent:#2e7d32;--accent-light:#e8f5e9;--correct:#2e7d32;--correct-bg:#e8f5e9;--wrong:#c62828;--wrong-bg:#ffebee;--pass:#1b5e20;--fail:#b71c1c;--text:#1c2e36;--text-light:#546e7a;--bg:#f4f7f6;--card:#ffffff;--border:#c8d6d1;--shadow:0 2px 14px rgba(13,124,108,0.10);--radius:12px;--max-width:880px;--font:'Segoe UI',system-ui,-apple-system,sans-serif;--timer-bg:#e8f5e9;--timer-color:#1b5e20;--dot-bg:#fff;--dot-border:#c8d6d1;--dot-text:#546e7a;--modal-overlay:rgba(0,0,0,0.45);--header-bg:linear-gradient(135deg,var(--primary-dark),var(--primary));--header-text:#fff;--input-bg:#fff;--sidebar-bg:#f0f5f3;--flag-color:#f9a825}
+    body.dark{--primary:#26a69a;--primary-dark:#00897b;--primary-light:#1a3a35;--primary-glow:rgba(38,166,154,0.20);--accent:#66bb6a;--accent-light:#1b3a1e;--correct-bg:#1b3a1e;--wrong-bg:#3a1b1b;--text:#e0e0e0;--text-light:#9ea7aa;--bg:#121a18;--card:#1c2a26;--border:#2a3d38;--shadow:0 2px 14px rgba(0,0,0,0.30);--timer-bg:#1a3a35;--timer-color:#66bb6a;--dot-bg:#1c2a26;--dot-border:#2a3d38;--dot-text:#9ea7aa;--modal-overlay:rgba(0,0,0,0.70);--header-bg:linear-gradient(135deg,#00332c,#004d40);--header-text:#e0e0e0;--input-bg:#1c2a26;--sidebar-bg:#16221e;--flag-color:#ffd54f}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;display:flex;flex-direction:column;transition:background .3s,color .3s}
+    a{color:var(--primary);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .app-header{background:var(--header-bg);color:var(--header-text);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;box-shadow:0 2px 8px rgba(0,0,0,0.15);transition:background .3s}
+    .app-header h1{font-size:1.15rem;font-weight:600;letter-spacing:.3px}
+    .app-header h1 span{font-weight:300;opacity:.85}
+    .header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .lang-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;padding:4px 11px;border-radius:20px;cursor:pointer;font-size:.78rem;font-weight:500;transition:all .2s;font-family:var(--font)}
+    .lang-btn:hover{background:rgba(255,255,255,.25)}
+    .lang-btn.active{background:#fff;color:var(--primary-dark);border-color:#fff}
+    .header-btn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;padding:4px 14px;border-radius:20px;cursor:pointer;font-size:.76rem;transition:all .2s;font-family:var(--font)}
+    .header-btn:hover{background:rgba(255,255,255,.25)}
+    .header-btn.admin-logged{background:rgba(255,215,0,.2);border-color:rgba(255,215,0,.4)}
+    .theme-btn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;padding:4px 10px;border-radius:20px;cursor:pointer;font-size:.82rem;transition:all .2s;font-family:var(--font);line-height:1}
+    .theme-btn:hover{background:rgba(255,255,255,.25)}
+    .main-wrap{flex:1;max-width:var(--max-width);width:100%;margin:0 auto;padding:24px 16px 40px}
+    .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px 24px;margin-bottom:20px;transition:background .3s,box-shadow .3s}
+    .card-title{font-size:1.3rem;font-weight:700;margin-bottom:8px;color:var(--primary-dark)}
+    body.dark .card-title{color:var(--primary)}
+    .card-subtitle{font-size:.9rem;color:var(--text-light);margin-bottom:20px}
+    .card-divider{height:1px;background:var(--border);margin:20px 0}
+    .form-group{margin-bottom:18px}
+    .form-group label{display:block;font-weight:600;font-size:.88rem;margin-bottom:5px;color:var(--text)}
+    .form-group label .required{color:var(--wrong);margin-left:2px}
+    .form-control{width:100%;padding:11px 14px;border:2px solid var(--border);border-radius:8px;font-size:.95rem;font-family:var(--font);transition:border-color .2s,box-shadow .2s;background:var(--input-bg);color:var(--text)}
+    .form-control:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-glow)}
+    .form-control.error{border-color:var(--wrong)!important;box-shadow:0 0 0 3px rgba(198,40,40,.12)!important}
+    .form-error{color:var(--wrong);font-size:.78rem;margin-top:4px;display:none}
+    .form-error.show{display:block}
+    .checkbox-group{display:flex;align-items:flex-start;gap:10px;margin-bottom:18px;padding:14px 16px;background:var(--primary-light);border:1px solid var(--border);border-radius:10px;transition:background .3s,border-color .3s}
+    .checkbox-group input[type="checkbox"]{margin-top:3px;accent-color:var(--primary);flex-shrink:0;width:18px;height:18px;cursor:pointer}
+    .checkbox-group label{font-size:.85rem;color:var(--text);cursor:pointer;line-height:1.5}
+    .checkbox-group label a{color:var(--primary);font-weight:600}
+    .checkbox-group.error{border-color:var(--wrong);background:var(--wrong-bg)}
+    .checkbox-error{color:var(--wrong);font-size:.78rem;margin-top:-10px;margin-bottom:14px;display:none}
+    .checkbox-error.show{display:block}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 28px;border:none;border-radius:8px;font-size:.95rem;font-weight:600;font-family:var(--font);cursor:pointer;transition:all .2s;text-align:center}
+    .btn:disabled{opacity:.55;cursor:not-allowed;transform:none!important}
+    .btn-primary{background:var(--primary);color:#fff}
+    .btn-primary:hover:not(:disabled){background:var(--primary-dark);transform:translateY(-1px)}
+    .btn-accent{background:var(--accent);color:#fff}
+    .btn-accent:hover:not(:disabled){background:#1b5e20;transform:translateY(-1px)}
+    .btn-outline{background:transparent;border:2px solid var(--border);color:var(--text)}
+    .btn-outline:hover:not(:disabled){border-color:var(--primary);color:var(--primary)}
+    .btn-danger{background:var(--wrong);color:#fff}
+    .btn-danger:hover:not(:disabled){background:#b71c1c}
+    .btn-sm{padding:7px 16px;font-size:.82rem}
+    .btn-block{width:100%}
+    .timer-wrap{text-align:center;padding:8px 16px;margin-bottom:16px;border-radius:10px;background:var(--timer-bg);border:1px solid var(--border);transition:background .3s,color .3s}
+    .timer-display{font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--timer-color);letter-spacing:2px}
+    .timer-display.warning{color:#f57f17}
+    .timer-display.danger{color:var(--wrong);animation:timerPulse 1s ease-in-out infinite}
+    .timer-label{font-size:.78rem;color:var(--text-light);margin-top:2px}
+    @keyframes timerPulse{0%,100%{opacity:1}50%{opacity:.4}}
+    .register-wrap{max-width:520px;margin:30px auto}
+    .register-wrap .card{text-align:center}
+    .register-wrap .form-group,.register-wrap .checkbox-group{text-align:left}
+    .logo-icon{font-size:2.4rem;margin-bottom:8px}
+    .blocked-wrap{max-width:480px;margin:60px auto;text-align:center}
+    .blocked-icon{font-size:3rem;margin-bottom:12px}
+    .blocked-title{font-size:1.2rem;font-weight:700;color:var(--wrong);margin-bottom:8px}
+    .blocked-desc{font-size:.9rem;color:var(--text-light);margin-bottom:20px;line-height:1.6}
+    .test-layout{display:flex;gap:20px}
+    .test-main{flex:1;min-width:0}
+    .test-sidebar{width:200px;flex-shrink:0}
+    .sidebar-card{background:var(--sidebar-bg);border-radius:var(--radius);padding:16px;border:1px solid var(--border);position:sticky;top:16px;transition:background .3s}
+    .sidebar-title{font-size:.78rem;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+    .sidebar-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+    .sq-btn{width:100%;aspect-ratio:1;border:2px solid var(--dot-border);border-radius:6px;background:var(--dot-bg);cursor:pointer;font-size:.7rem;font-weight:700;color:var(--dot-text);transition:all .2s;font-family:var(--font);display:flex;align-items:center;justify-content:center;position:relative}
+    .sq-btn:hover{border-color:var(--primary)}
+    .sq-btn.answered{background:var(--primary);color:#fff;border-color:var(--primary)}
+    .sq-btn.current{border-color:var(--primary-dark);box-shadow:0 0 0 2px var(--primary-glow)}
+    .sq-btn.flagged{border-color:var(--flag-color)}
+    .sq-btn.flagged::after{content:'⚑';position:absolute;top:-4px;right:-4px;font-size:.6rem}
+    .sq-btn.answered.flagged{background:var(--primary)}
+    .sq-btn.answered.flagged::after{color:var(--flag-color)}
+    .sidebar-legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:.65rem;color:var(--text-light)}
+    .sidebar-legend span{display:flex;align-items:center;gap:3px}
+    .legend-dot{width:10px;height:10px;border-radius:3px;border:1px solid var(--dot-border);display:inline-block}
+    .legend-dot.filled{background:var(--primary);border-color:var(--primary)}
+    .legend-dot.flagged-dot{border-color:var(--flag-color)}
+    .test-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+    .test-header .student-badge{font-size:.82rem;color:var(--text-light);background:var(--bg);padding:4px 12px;border-radius:20px}
+    .progress-wrap{margin-bottom:16px}
+    .progress-info{display:flex;justify-content:space-between;font-size:.82rem;color:var(--text-light);margin-bottom:4px}
+    .progress-bar{height:6px;background:var(--border);border-radius:4px;overflow:hidden}
+    .progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--accent));border-radius:4px;transition:width .4s ease;width:0%}
+    .question-number{display:inline-flex;align-items:center;gap:8px;background:var(--primary-light);color:var(--primary-dark);padding:2px 14px;border-radius:20px;font-size:.78rem;font-weight:600;margin-bottom:12px}
+    .flag-btn{background:none;border:none;cursor:pointer;font-size:1rem;padding:0 4px;opacity:.4;transition:opacity .2s;line-height:1}
+    .flag-btn:hover{opacity:.8}
+    .flag-btn.flagged{opacity:1}
+    .question-text{font-size:1.05rem;font-weight:600;margin-bottom:18px;line-height:1.5}
+    .options-list{list-style:none}
+    .options-list li{margin-bottom:10px}
+    .option-label{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border:2px solid var(--border);border-radius:10px;cursor:pointer;transition:all .2s;font-size:.92rem}
+    .option-label:hover{border-color:var(--primary);background:var(--primary-light)}
+    .option-label input[type="radio"]{margin-top:3px;accent-color:var(--primary);flex-shrink:0;width:18px;height:18px}
+    .option-label.selected{border-color:var(--primary);background:var(--primary-light)}
+    .option-letter{font-weight:700;color:var(--text-light);flex-shrink:0;min-width:22px}
+    .option-label.selected .option-letter{color:var(--primary)}
+    .test-nav{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:10px;flex-wrap:wrap}
+    .review-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:16px 0}
+    .review-card{border:2px solid var(--border);border-radius:10px;padding:14px;cursor:pointer;transition:all .2s}
+    .review-card:hover{border-color:var(--primary)}
+    .review-card.answered{border-color:var(--primary);background:var(--primary-light)}
+    .review-card.flagged{border-color:var(--flag-color)}
+    .review-card .rc-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+    .review-card .rc-num{font-weight:700;font-size:.82rem;color:var(--text-light)}
+    .review-card .rc-status{font-size:.7rem;padding:2px 8px;border-radius:10px;font-weight:600}
+    .rc-status.answered{background:var(--correct-bg);color:var(--correct)}
+    .rc-status.unanswered{background:var(--bg);color:var(--text-light)}
+    .review-card .rc-text{font-size:.8rem;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .review-card .rc-flag{color:var(--flag-color);font-size:.8rem}
+    .result-hero{text-align:center;padding:24px 20px 16px}
+    .result-hero .score-circle{width:130px;height:130px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:14px auto;font-size:2.6rem;font-weight:800;color:#fff;position:relative}
+    .score-circle.excellent{background:linear-gradient(135deg,#1b5e20,#43a047)}
+    .score-circle.good{background:linear-gradient(135deg,#1565c0,#1e88e5)}
+    .score-circle.average{background:linear-gradient(135deg,#e65100,#ff9800)}
+    .score-circle.low{background:linear-gradient(135deg,#c62828,#e53935)}
+    .score-circle.pass-ring::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:3px solid var(--pass);opacity:.3}
+    .score-circle.fail-ring::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:3px solid var(--fail);opacity:.3}
+    .score-label{font-size:1rem;font-weight:700;margin-bottom:4px}
+    .score-pass-fail{display:inline-block;padding:3px 18px;border-radius:20px;font-weight:700;font-size:.85rem;margin-top:4px}
+    .score-pass-fail.pass{background:var(--correct-bg);color:var(--pass)}
+    .score-pass-fail.fail{background:var(--wrong-bg);color:var(--fail)}
+    .score-sub{font-size:.85rem;color:var(--text-light)}
+    .student-info-result{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:12px 0;font-size:.82rem;color:var(--text-light)}
+    .student-info-result span{background:var(--bg);padding:3px 12px;border-radius:12px}
+    .result-note{text-align:center;font-size:.82rem;color:var(--text-light);margin-top:8px;padding:10px;background:#fff8e1;border-radius:8px}
+    body.dark .result-note{background:#3a3520}
+    .result-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .result-breakdown{margin-top:20px}
+    .result-question{padding:14px 16px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;transition:background .3s}
+    .result-question .rq-text{font-weight:600;margin-bottom:8px;font-size:.92rem}
+    .result-question .rq-options{list-style:none}
+    .result-question .rq-options li{padding:4px 8px;border-radius:6px;font-size:.85rem;margin-bottom:2px}
+    .result-question .rq-options li.rq-correct{background:var(--correct-bg);color:var(--correct);font-weight:600}
+    .result-question .rq-options li.rq-wrong{background:var(--wrong-bg);color:var(--wrong);font-weight:600}
+    .result-question .rq-options li.rq-neutral{color:var(--text-light)}
+    .rq-status{display:inline-block;padding:1px 10px;border-radius:12px;font-size:.75rem;font-weight:600;margin-bottom:6px}
+    .rq-status.correct{background:var(--correct-bg);color:var(--correct)}
+    .rq-status.wrong{background:var(--wrong-bg);color:var(--wrong)}
+    .admin-login-wrap{max-width:400px;margin:60px auto}
+    .admin-login-wrap .card{text-align:center}
+    .admin-login-wrap .form-group{text-align:left}
+    .login-error{color:var(--wrong);font-size:.85rem;margin-bottom:12px;display:none}
+    .login-error.show{display:block}
+    .admin-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+    .admin-badge{background:rgba(255,215,0,.15);color:#b8860b;padding:3px 12px;border-radius:20px;font-size:.78rem;font-weight:600}
+    .admin-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-bottom:18px}
+    .stat-card{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center;transition:background .3s}
+    .stat-card .stat-value{font-size:1.5rem;font-weight:800;color:var(--primary-dark)}
+    body.dark .stat-card .stat-value{color:var(--primary)}
+    .stat-card .stat-label{font-size:.7rem;color:var(--text-light);text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+    .admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+    .admin-table-wrap{overflow-x:auto}
+    .admin-table{width:100%;border-collapse:collapse;font-size:.85rem}
+    .admin-table th{background:var(--primary-dark);color:#fff;padding:10px 12px;text-align:left;font-weight:600;white-space:nowrap}
+    .admin-table td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+    .admin-table tr:hover td{background:var(--primary-light)}
+    .admin-table .no-data td{text-align:center;padding:30px;color:var(--text-light)}
+    .badge-score{display:inline-block;padding:2px 10px;border-radius:12px;font-weight:700;font-size:.78rem}
+    .badge-high{background:var(--correct-bg);color:var(--correct)}
+    .badge-mid{background:#fff3e0;color:#e65100}
+    .badge-low{background:var(--wrong-bg);color:var(--wrong)}
+    .badge-pass{background:var(--correct-bg);color:var(--pass)}
+    .badge-fail{background:var(--wrong-bg);color:var(--fail)}
+    .dist-wrap{margin:16px 0}
+    .dist-bar-wrap{display:flex;align-items:center;gap:8px;margin-bottom:4px;font-size:.75rem}
+    .dist-bar-label{width:60px;text-align:right;color:var(--text-light);flex-shrink:0}
+    .dist-bar-track{flex:1;height:18px;background:var(--border);border-radius:4px;overflow:hidden}
+    .dist-bar-fill{height:100%;background:var(--primary);border-radius:4px;transition:width .6s ease;width:0%}
+    .dist-bar-count{width:30px;font-weight:700;color:var(--text);flex-shrink:0}
+    .page{display:none}
+    .page.active{display:block}
+    .modal-overlay{display:none;position:fixed;inset:0;background:var(--modal-overlay);z-index:1000;align-items:center;justify-content:center;padding:20px}
+    .modal-overlay.show{display:flex}
+    .modal-box{background:var(--card);border-radius:var(--radius);padding:28px 24px;max-width:440px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.2);transition:background .3s}
+    .modal-box h3{margin-bottom:8px;color:var(--text)}
+    .modal-box p{font-size:.9rem;color:var(--text-light);margin-bottom:18px;line-height:1.5}
+    .modal-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+    .tc-content{text-align:left;max-height:260px;overflow-y:auto;background:var(--bg);padding:14px 16px;border-radius:8px;margin-bottom:16px;font-size:.85rem;line-height:1.6;border:1px solid var(--border)}
+    .tc-content ol{padding-left:20px}
+    .tc-content ol li{margin-bottom:6px}
+    .app-footer{text-align:center;padding:16px;font-size:.78rem;color:var(--text-light);border-top:1px solid var(--border);margin-top:auto}
+    .question-media-container{margin-bottom:16px;text-align:center}
+    .question-image{max-width:100%;max-height:400px;border-radius:10px;border:2px solid var(--border);object-fit:contain}
+    .question-video{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;border:2px solid var(--border);margin-bottom:4px}
+    .media-caption{font-size:.82rem;font-style:italic;color:var(--text-light);margin-top:6px}
+    .media-source{font-size:.7rem;color:var(--text-light);margin-top:2px;opacity:.7}
+    @media(max-width:768px){.test-sidebar{display:none}.app-header{padding:10px 14px}.app-header h1{font-size:.85rem}.card{padding:18px 14px}.question-text{font-size:.95rem}.option-label{padding:10px 12px;font-size:.85rem}.result-hero .score-circle{width:110px;height:110px;font-size:2.2rem}.admin-table{font-size:.75rem}.admin-table th,.admin-table td{padding:6px 8px}.register-wrap{margin:16px auto}.admin-stats{grid-template-columns:repeat(2,1fr)}.timer-display{font-size:1.3rem}.question-image{max-height:250px}}
+    @media print{.app-header,.app-footer,.admin-actions,.header-actions,.test-sidebar,.timer-wrap,.result-actions{display:none!important}.card{box-shadow:none;border:1px solid #ccc}body{background:#fff;color:#000}body.dark{background:#fff;color:#000}body.dark .card{background:#fff}body.dark .card-title{color:#000}.score-circle{-webkit-print-color-adjust:exact;print-color-adjust:exact}.badge-score,.badge-pass,.badge-fail{-webkit-print-color-adjust:exact;print-color-adjust:exact}.rq-correct,.rq-wrong,.rq-status{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+  </style>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <h1>🔬 <span>Stem Cell & Regenerative Medicine</span> Quiz</h1>
+    <div class="header-actions">
+      <button class="theme-btn" id="themeToggle" onclick="toggleTheme()" title="Toggle dark mode">🌓</button>
+      <button class="lang-btn" id="langEnBtn" onclick="setLang('en')">EN</button>
+      <button class="lang-btn active" id="langIdBtn" onclick="setLang('id')">ID</button>
+      <button class="header-btn" id="adminLoginBtn" onclick="showAdminLogin()">🔐 <span data-en="Admin" data-id="Admin">Admin</span></button>
+      <button class="header-btn admin-logged" id="adminPanelBtn" style="display:none;" onclick="showAdmin()">⚙ <span data-en="Admin Panel" data-id="Panel Admin">Panel Admin</span></button>
+      <button class="header-btn" id="adminLogoutBtn" style="display:none;" onclick="adminLogout()"><span data-en="Logout" data-id="Keluar">Keluar</span></button>
+    </div>
+  </header>
+  <div class="main-wrap">
+    <div class="page active" id="pageRegister">
+      <div class="register-wrap">
+        <div class="card">
+          <div class="logo-icon">🔬</div>
+          <div class="card-title" data-en="Stem Cell & Regenerative Medicine Quiz" data-id="Kuis Sel Punca & Medicine Regeneratif">Kuis Sel Punca & Medicin Regeneratif</div>
+          <div class="card-subtitle" data-en="Quiz for 1st Year College Students. 70 multiple-choice questions across 14 topics. Time limit: 45 minutes." data-id="Kuis untuk Mahasiswa Tingkat Pertama. 70 soal pilihan ganda meliputi 14 topik. Batas waktu: 45 menit.">Kuis untuk Mahasiswa Tingkat Pertama. 70 soal pilihan ganda meliputi 14 topik. Batas waktu: 45 menit.</div>
+          <hr class="card-divider">
+          <form id="registerForm">
+            <div class="form-group">
+              <label data-en="Full Name" data-id="Nama Lengkap">Nama Lengkap <span class="required">*</span></label>
+              <input type="text" class="form-control" id="regName" placeholder="e.g. Ahmad Fauzi" required autocomplete="name">
+              <div class="form-error" id="errName" data-en="Please enter your full name." data-id="Silakan masukkan nama lengkap Anda.">Silakan masukkan nama lengkap Anda.</div>
+            </div>
+            <div class="form-group">
+              <label data-en="Email Address" data-id="Alamat Email">Alamat Email <span class="required">*</span></label>
+              <input type="email" class="form-control" id="regEmail" placeholder="e.g. ahmad@example.com" required autocomplete="email">
+              <div class="form-error" id="errEmail" data-en="Please enter a valid email address." data-id="Silakan masukkan alamat email yang valid.">Silakan masukkan alamat email yang valid.</div>
+            </div>
+            <div class="form-group">
+              <label data-en="Student ID / NIM" data-id="NIM / Nomor Induk Mahasiswa">NIM <span class="required">*</span></label>
+              <input type="text" class="form-control" id="regStudentId" placeholder="e.g. 241001" required autocomplete="off">
+              <div class="form-error" id="errStudentId" data-en="Please enter your Student ID." data-id="Silakan masukkan NIM Anda.">Silakan masukkan NIM Anda.</div>
+            </div>
+            <div class="checkbox-group" id="tcGroup">
+              <input type="checkbox" id="tcCheckbox">
+              <label for="tcCheckbox">
+                <span data-en="I have read and agree to the" data-id="Saya telah membaca dan menyetujui">Saya telah membaca dan menyetujui</span>
+                <a href="#" onclick="showTCModal(); return false;" data-en="Terms & Conditions" data-id="Syarat & Ketentuan">Syarat &amp; Ketentuan</a>
+              </label>
+            </div>
+            <div class="checkbox-error" id="errTc" data-en="You must agree to the Terms & Conditions to proceed." data-id="Anda harus menyetujui Syarat & Ketentuan untuk melanjutkan.">Anda harus menyetujui Syarat &amp; Ketentuan untuk melanjutkan.</div>
+            <button type="button" class="btn btn-primary btn-block" id="btnStart" onclick="handleRegister()"><span data-en="Start Test" data-id="Mulai Tes">Mulai Tes</span></button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="page" id="pageBlocked">
+      <div class="blocked-wrap">
+        <div class="card">
+          <div class="blocked-icon">🚫</div>
+          <div class="blocked-title" data-en="Test Already Taken" data-id="Tes Sudah Dikerjakan">Tes Sudah Dikerjakan</div>
+          <div class="blocked-desc" id="blockedDesc" data-en="You have already completed this test. Each student may only take the test once." data-id="Anda sudah mengerjakan tes ini. Setiap mahasiswa hanya diperbolehkan mengerjakan tes satu kali.">Anda sudah mengerjakan tes ini. Setiap mahasiswa hanya diperbolehkan mengerjakan tes satu kali.</div>
+        </div>
+      </div>
+    </div>
+    <div class="page" id="pageTest">
+      <div class="test-layout">
+        <div class="test-main">
+          <div class="timer-wrap" id="timerWrap">
+            <div class="timer-display" id="timerDisplay">45:00</div>
+            <div class="timer-label" data-en="Time Remaining" data-id="Sisa Waktu">Sisa Waktu</div>
+          </div>
+          <div class="card">
+            <div class="test-header">
+              <div>
+                <strong id="studentBadgeName"></strong>
+                <span class="student-badge" id="studentBadgeId"></span>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-outline btn-sm" onclick="showReviewPage()">📋 <span data-en="Review All" data-id="Tinjau Semua">Tinjau Semua</span></button>
+                <button class="btn btn-accent btn-sm" onclick="confirmSubmit()"><span data-en="Submit Test" data-id="Kumpulkan Tes">Kumpulkan Tes</span></button>
+              </div>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-info">
+                <span id="progressText">0 / 70</span>
+                <span id="progressPct">0%</span>
+              </div>
+              <div class="progress-bar"><div class="progress-bar-fill" id="progressFill"></div></div>
+            </div>
+            <hr class="card-divider">
+            <div id="questionContainer">
+              <div class="question-number" id="qNum">
+                <span>Soal 1</span>
+                <button class="flag-btn" id="flagBtn" onclick="toggleFlag()" title="Flag for review">⚐</button>
+              </div>
+              <div id="qMedia"></div>
+              <div class="question-text" id="qText"></div>
+              <ul class="options-list" id="qOptions"></ul>
+            </div>
+            <hr class="card-divider">
+            <div class="test-nav">
+              <button class="btn btn-outline btn-sm" id="prevBtn" onclick="navigateQ(-1)">← <span data-en="Previous" data-id="Sebelumnya">Sebelumnya</span></button>
+              <button class="btn btn-primary btn-sm" id="nextBtn" onclick="navigateQ(1)"><span data-en="Next" data-id="Selanjutnya">Selanjutnya</span> →</button>
+            </div>
+          </div>
+        </div>
+        <div class="test-sidebar">
+          <div class="sidebar-card">
+            <div class="sidebar-title" data-en="Questions" data-id="Soal">Soal</div>
+            <div class="sidebar-grid" id="sidebarGrid"></div>
+            <div class="sidebar-legend">
+              <span><span class="legend-dot filled"></span> <span data-en="Answered" data-id="Dijawab">Dijawab</span></span>
+              <span><span class="legend-dot"></span> <span data-en="Unanswered" data-id="Kosong">Kosong</span></span>
+              <span><span class="legend-dot flagged-dot"></span> ⚑ <span data-en="Flagged" data-id="Ditandai">Ditandai</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="page" id="pageReview">
+      <div class="card">
+        <div class="card-title" data-en="Review Your Answers" data-id="Tinjau Jawaban Anda">Tinjau Jawaban Anda</div>
+        <div class="card-subtitle" data-en="Click any question to jump back and review." data-id="Klik soal untuk melompat dan meninjau.">Klik soal untuk melompat dan meninjau.</div>
+        <div class="review-grid" id="reviewGrid"></div>
+        <hr class="card-divider">
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-outline" onclick="backToTest()">← <span data-en="Back to Test" data-id="Kembali ke Tes">Kembali ke Tes</span></button>
+          <button class="btn btn-primary" onclick="confirmSubmit()"><span data-en="Submit Test" data-id="Kumpulkan Tes">Kumpulkan Tes</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="page" id="pageResult">
+      <div class="card">
+        <div class="result-hero">
+          <div class="score-label" id="resultGradeLabel">Excellent!</div>
+          <div class="score-circle excellent" id="resultScoreCircle">0</div>
+          <div class="score-pass-fail" id="resultPassFail"></div>
+          <div class="score-sub" id="resultScoreSub">0 / 70 correct</div>
+          <div class="student-info-result" id="resultStudentInfo"></div>
+          <div class="result-note" data-en="Your result has been recorded. You may not retake the test." data-id="Hasil Anda telah dicatat. Anda tidak dapat mengulang tes.">Hasil Anda telah dicatat. Anda tidak dapat mengulang tes.</div>
+          <div class="result-actions">
+            <button class="btn btn-outline btn-sm" onclick="window.print()">🖨 <span data-en="Print Result" data-id="Cetak Hasil">Cetak Hasil</span></button>
+          </div>
+        </div>
+        <hr class="card-divider">
+        <h3 class="mb-8" data-en="Detailed Breakdown" data-id="Rincian Jawaban">Rincian Jawaban</h3>
+        <div class="result-breakdown" id="resultBreakdown"></div>
+      </div>
+    </div>
+    <div class="page" id="pageAdminLogin">
+      <div class="admin-login-wrap">
+        <div class="card">
+          <div class="logo-icon">🔐</div>
+          <div class="card-title" data-en="Admin Login" data-id="Login Admin">Login Admin</div>
+          <div class="card-subtitle" data-en="Enter admin credentials to access the score management panel." data-id="Masukkan kredensial admin untuk mengakses panel manajemen nilai.">Masukkan kredensial admin untuk mengakses panel manajemen nilai.</div>
+          <hr class="card-divider">
+          <div class="login-error" id="loginError" data-en="Invalid username or password." data-id="Username atau password salah.">Username atau password salah.</div>
+          <form onsubmit="return handleAdminLogin(event)">
+            <div class="form-group">
+              <label data-en="Username" data-id="Username">Username</label>
+              <input type="text" class="form-control" id="adminUser" placeholder="admin" required autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label data-en="Password" data-id="Password">Password</label>
+              <input type="password" class="form-control" id="adminPass" placeholder="••••••" required autocomplete="off">
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" data-en="Login" data-id="Masuk">Masuk</button>
+          </form>
+          <div class="mt-16">
+            <button class="btn btn-outline btn-sm btn-block" onclick="backFromAdminLogin()">← <span data-en="Back to Home" data-id="Kembali ke Beranda">Kembali ke Beranda</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="page" id="pageAdmin">
+      <div class="card">
+        <div class="admin-header">
+          <div>
+            <div class="card-title" data-en="Admin Panel – All Submissions" data-id="Panel Admin – Semua Nilai">Panel Admin – Semua Nilai</div>
+            <span class="admin-badge" data-en="Logged in as admin" data-id="Masuk sebagai admin">Masuk sebagai admin</span>
+          </div>
+        </div>
+        <div class="admin-stats" id="adminStats"></div>
+        <div class="dist-wrap" id="distWrap"></div>
+        <div class="admin-actions">
+          <button class="btn btn-accent btn-sm" onclick="exportCSV()">📥 <span data-en="Export to CSV" data-id="Ekspor ke CSV">Ekspor ke CSV</span></button>
+          <button class="btn btn-outline btn-sm" id="syncCloudBtn" onclick="syncFromCloud()" style="display:none;">☁ <span data-en="Sync from Cloud" data-id="Sinkron dari Cloud">Sinkron dari Cloud</span></button>
+          <button class="btn btn-danger btn-sm" onclick="confirmClearData()">🗑 <span data-en="Clear All Data" data-id="Hapus Semua Data">Hapus Semua Data</span></button>
+        </div>
+        <div id="cloudStatus" style="font-size:.78rem;color:var(--text-light);margin-bottom:10px;display:none;"></div>
+        <div class="admin-table-wrap">
+          <table class="admin-table" id="adminTable">
+            <thead>
+              <tr>
+                <th data-en="No" data-id="No">No</th>
+                <th data-en="Name" data-id="Nama">Nama</th>
+                <th data-en="Student ID" data-id="NIM">NIM</th>
+                <th data-en="Score" data-id="Skor">Skor</th>
+                <th data-en="Total" data-id="Total">Total</th>
+                <th data-en="Percentage" data-id="Persentase">%</th>
+                <th data-en="Result" data-id="Hasil">Hasil</th>
+                <th data-en="Date" data-id="Tanggal">Tanggal</th>
+              </tr>
+            </thead>
+            <tbody id="adminTbody">
+              <tr class="no-data"><td colspan="8" data-en="No submissions yet." data-id="Belum ada pengumpulan.">Belum ada pengumpulan.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalSubmit">
+    <div class="modal-box">
+      <h3 id="modalSubmitTitle" data-en="Submit Test?" data-id="Kumpulkan Tes?">Kumpulkan Tes?</h3>
+      <p id="modalSubmitBody" data-en="You have answered X of 70 questions." data-id="Anda telah menjawab X dari 70 soal.">Anda telah menjawab X dari 70 soal.</p>
+      <p style="font-size:.82rem;color:var(--wrong);font-weight:600;" data-en="⚠ This action cannot be undone." data-id="⚠ Tindakan ini tidak dapat dibatalkan.">⚠ Tindakan ini tidak dapat dibatalkan.</p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal('modalSubmit')" data-en="Review Answers" data-id="Tinjau Jawaban">Tinjau Jawaban</button>
+        <button class="btn btn-primary" onclick="submitTest()" data-en="Yes, Submit Now" data-id="Ya, Kumpulkan">Ya, Kumpulkan</button>
+      </div>
+    </div>
+  </div>
+  <div class="modal-overlay" id="modalTC">
+    <div class="modal-box">
+      <h3 data-en="Terms & Conditions" data-id="Syarat & Ketentuan">Syarat &amp; Ketentuan</h3>
+      <div class="tc-content">
+        <ol>
+          <li data-en="I confirm that I am a registered student and the data I provided is valid." data-id="Saya menyatakan bahwa saya adalah mahasiswa yang terdaftar dan data yang saya berikan adalah valid.">Saya menyatakan bahwa saya adalah mahasiswa yang terdaftar dan data yang saya berikan adalah valid.</li>
+          <li data-en="I will complete this test honestly and independently." data-id="Saya akan mengerjakan tes ini dengan jujur dan mandiri.">Saya akan mengerjakan tes ini dengan jujur dan mandiri.</li>
+          <li data-en="I understand that my score will be recorded and may be viewed by the course administrator." data-id="Saya memahami bahwa nilai saya akan dicatat dan dapat dilihat oleh administrator mata kuliah.">Saya memahami bahwa nilai saya akan dicatat dan dapat dilihat oleh administrator mata kuliah.</li>
+          <li data-en="I agree not to share, reproduce, or distribute test questions to others." data-id="Saya setuju untuk tidak membagikan, mereproduksi, atau mendistribusikan soal-soal tes kepada orang lain.">Saya setuju untuk tidak membagikan, mereproduksi, atau mendistribusikan soal-soal tes kepada orang lain.</li>
+          <li data-en="I acknowledge that I may only take this test once." data-id="Saya menyadari bahwa saya hanya dapat mengerjakan tes ini satu kali.">Saya menyadari bahwa saya hanya dapat mengerjakan tes ini satu kali.</li>
+        </ol>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="agreeTC()" data-en="I Agree" data-id="Saya Setuju">Saya Setuju</button>
+    </div>
+  </div>
+  <div class="modal-overlay" id="modalClear">
+    <div class="modal-box">
+      <h3 data-en="Clear All Data?" data-id="Hapus Semua Data?">Hapus Semua Data?</h3>
+      <p data-en="This will permanently delete ALL student submissions." data-id="Ini akan menghapus SEMUA data pengumpulan siswa secara permanen.">Ini akan menghapus SEMUA data pengumpulan siswa secara permanen.</p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal('modalClear')" data-en="Cancel" data-id="Batal">Batal</button>
+        <button class="btn btn-danger" onclick="clearAllData()" data-en="Delete Everything" data-id="Hapus Semua">Hapus Semua</button>
+      </div>
+    </div>
+  </div>
+  <div class="modal-overlay" id="modalTimeout">
+    <div class="modal-box">
+      <h3 data-en="Time's Up!" data-id="Waktu Habis!">Waktu Habis!</h3>
+      <p data-en="Your time has expired. Your test will be submitted automatically." data-id="Waktu Anda telah habis. Tes Anda akan dikumpulkan secara otomatis.">Waktu Anda telah habis. Tes Anda akan dikumpulkan secara otomatis.</p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" onclick="submitTest()" data-en="OK, See My Result" data-id="OK, Lihat Hasil Saya">OK, Lihat Hasil Saya</button>
+      </div>
+    </div>
+  </div>
+  <div class="modal-overlay" id="modalUnauthorized">
+    <div class="modal-box">
+      <h3 data-en="Access Denied" data-id="Akses Ditolak">Akses Ditolak</h3>
+      <p data-en="Only the admin can access this page." data-id="Hanya admin yang dapat mengakses halaman ini.">Hanya admin yang dapat mengakses halaman ini.</p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" onclick="closeModal('modalUnauthorized'); showAdminLogin();" data-en="Go to Login" data-id="Ke Halaman Login">Ke Halaman Login</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <span data-en="Stem Cell & Regenerative Medicine Quiz for 1st Year College Students" data-id="Kuis Sel Punca & Medicin Regeneratif untuk Mahasiswa Tingkat Pertama">Kuis Sel Punca & Medicin Regeneratif untuk Mahasiswa Tingkat Pertama</span>
+  </footer>
+
+<script>
+var ADMIN_CREDENTIALS={username:'admin',password:'path2025'};
+var STORAGE_KEY='sc_quiz_submissions';
+var ADMIN_SESSION_KEY='sc_quiz_admin';
+var THEME_KEY='sc_quiz_theme';
+var TIMER_MINUTES=45;
+var FIREBASE_ENABLED=true;
+var FIREBASE_CONFIG={apiKey:"AIzaSyALB-5Jb7bEjy-NCkfAgWHhQW3wLeQ1xoQ",authDomain:"general-pathology-quiz.firebaseapp.com",projectId:"general-pathology-quiz",storageBucket:"general-pathology-quiz.firebasestorage.app",messagingSenderId:"578474835121",appId:"1:578474835121:web:f812342dae3d246356f690"};
+var FIRESTORE_DB=null;
+(function(){try{if(typeof firebase!=='undefined'&&FIREBASE_CONFIG.projectId){firebase.initializeApp(FIREBASE_CONFIG);FIRESTORE_DB=firebase.firestore();FIREBASE_ENABLED=true;}}catch(e){}})();
+
+var TOPICS=[
+  {en:"Basic Concepts of Stem Cells and Their Role in Human Biology",id:"Konsep Dasar Sel Punca dan Perannya dalam Biologi Tubuh Manusia"},
+  {en:"Stem Cell Homing Mechanism",id:"Konsep Stem Cell Homing Mechanism"},
+  {en:"Stem Cell Regenerative Mechanism",id:"Stem Cell Regenerative Mechanism"},
+  {en:"Stem Cell Derived Regenerative Mechanism",id:"Stem Cell Derived Regenerative Mechanism"},
+  {en:"Stem Cell Mechanism in Diabetes Mellitus Type 1",id:"Mekanisme Stem Cell pada Diabetes Melitus Type 1"},
+  {en:"Stem Cell Mechanism in Diabetes Mellitus Type 2",id:"Mekanisme Stem Cell pada Diabetes Melitus Type 2"},
+  {en:"Stem Cell in Osteogenesis Disease",id:"Stem Cell pada Osteogenesis Disease"},
+  {en:"Stem Cell in Wound Healing Mechanism",id:"Stem Cell pada Wound Healing Mechanism"},
+  {en:"Stem Cell and Cancer",id:"Stem Cell and Cancer"},
+  {en:"Stem Cell and Neuronal Disease",id:"Stem Cell and Neuronal Disease"},
+  {en:"Stem Cell and ADHD Mechanism",id:"Stem Cell and Attention Deficit Hyperactivity Disorder (ADHD) Mechanism"},
+  {en:"Stem Cell and Secretion System Disease / CKD Mechanism",id:"Stem Cell and Secretion System Disease / CKD Mechanism"},
+  {en:"Stem Cell, Respiratory and Cardiovascular Disease Mechanism",id:"Stem Cell, Respiratory and Cardiovascular Disease Mechanism"},
+  {en:"Stem Cell in Regenerative Therapy Research and Innovation",id:"Stem Cell dalam Riset dan Inovasi Terapi Regeneratif"}
+];
+
+var QUESTIONS=[
+// ===== TOPIC 0: Basic Concepts of Stem Cells =====
+{
+  en:{q:"What is the defining characteristic of stem cells?",opts:["They can only divide rapidly","They have the ability to self-renew and differentiate into multiple cell types","They are found only in embryos","They cannot divide after differentiation"]},
+  id:{q:"Apa ciri khas sel punca?",opts:["Hanya bisa membelah cepat","Memiliki kemampuan memperbarui diri dan diferensiasi menjadi berbagai jenis sel","Hanya ditemukan pada embrio","Tidak bisa membelah setelah diferensiasi"]},
+  answer:1,topic:0
+},
+{
+  en:{q:"Which type of stem cell is pluripotent and can give rise to all cell types of the body?",opts:["Adult stem cells","Hematopoietic stem cells","Embryonic stem cells (ESCs)","Mesenchymal stem cells"]},
+  id:{q:"Jenis sel punca mana yang pluripoten dan dapat menghasilkan semua jenis sel tubuh?",opts:["Sel punca dewasa","Sel punca hematopoietik","Sel punca embrio (ESC)","Sel punca mesenkimal"]},
+  answer:2,topic:0
+},
+{
+  en:{q:"Which of the following is NOT a property of stem cells?",opts:["Self-renewal","Potency","Unlimited division capacity","Asymmetric division"]},
+  id:{q:"Manakah dari berikut ini BUKAN sifat sel punca?",opts:["Pembaruan diri","Potensi","Kapasitas pembelahan tak terbatas","Pembelahan asimetris"]},
+  answer:2,topic:0,
+  image:"https://smart.servier.com/wp-content/uploads/2016/10/cellule_souche_01.png",
+  imageCaption:"Stem cells — undifferentiated cells capable of self-renewal and differentiation",
+  imageSource:"Image: Servier Medical Art (https://smart.servier.com/), CC BY 4.0"
+},
+{
+  en:{q:"What is the term for a stem cell's ability to differentiate into any cell type of the three germ layers?",opts:["Totipotency","Pluripotency","Multipotency","Unipotency"]},
+  id:{q:"Istilah untuk kemampuan sel punca diferensiasi menjadi semua jenis sel dari tiga lapisan germinal adalah?",opts:["Totipotensi","Pluripotensi","Multipotensi","Unipotensi"]},
+  answer:1,topic:0
+},
+{
+  en:{q:"Which video explains the basics of stem cell biology?",opts:["See the video above — click to watch","A video about pharmacology","A video about surgery","A video about radiology"]},
+  id:{q:"Video mana yang menjelaskan dasar biologi sel punca?",opts:["Lihat video di atas — klik untuk menonton","Video tentang farmakologi","Video tentang bedah","Video tentang radiologi"]},
+  answer:0,topic:0,
+  video:"https://www.youtube.com/watch?v=W5BfAHMxQcM",
+  videoCaption:"Stem Cells Explained — Biology Basics",
+  videoSource:"Source: YouTube"
+},
+
+// ===== TOPIC 1: Stem Cell Homing Mechanism =====
+{
+  en:{q:"What is stem cell homing?",opts:["The migration of stem cells to specific tissue sites in response to injury or signals","The process of stem cells dying","The differentiation of stem cells in the bone marrow","The proliferation of stem cells in culture"]},
+  id:{q:"Apa itu stem cell homing?",opts:["Migrasi sel punca ke lokasi jaringan tertentu sebagai respons terhadap cedera atau sinyal","Proses kematian sel punca","Diferensiasi sel punca di sumsum tulang","Proliferasi sel punca dalam kultur"]},
+  answer:0,topic:1
+},
+{
+  en:{q:"Which chemokine is primarily responsible for recruiting stem cells to sites of tissue injury?",opts:["Interleukin-1 (IL-1)","SDF-1 (Stromal Derived Factor-1)","Tumor Necrosis Factor-alpha (TNF-α)","Interferon-gamma (IFN-γ)"]},
+  id:{q:"Chemokine mana yang bertanggung jawab merekrut sel punca ke lokasi cedera jaringan?",opts:["Interleukin-1 (IL-1)","SDF-1 (Stromal Derived Factor-1)","Tumor Necrosis Factor-alpha (TNF-α)","Interferon-gamma (IFN-γ)"]},
+  answer:1,topic:1
+},
+{
+  en:{q:"Which receptor on stem cells mediates homing by binding to SDF-1?",opts:["CXCR4","CD34","CD45","Oct4"]},
+  id:{q:"Reseptor mana pada sel punca yang memediasi homing dengan mengikat SDF-1?",opts:["CXCR4","CD34","CD45","Oct4"]},
+  answer:0,topic:1,
+  image:"https://smart.servier.com/wp-content/uploads/2016/10/cellule_01.png",
+  imageCaption:"Cell structure — showing membrane receptors involved in homing signaling",
+  imageSource:"Image: Servier Medical Art (https://smart.servier.com/), CC BY 4.0"
+},
+{
+  en:{q:"What role does selectin play in stem cell homing?",opts:["It promotes apoptosis of stem cells","It mediates initial tethering and rolling of stem cells on endothelium","It inhibits stem cell migration","It prevents stem cell adhesion"]},
+  id:{q:"Peran apa yang dimainkan selectin dalam stem cell homing?",opts:["Mempromosikan apoptosis sel punca","Memediasi pengikatan awal dan penggulungan sel punca pada endotel","Menghambat migrasi sel punca","Mencegah adhesi sel punca"]},
+  answer:1,topic:1
+},
+{
+  en:{q:"Which video explains the stem cell homing mechanism?",opts:["See the video above — click to watch","A video about cardiology","A video about dermatology","A video about ophthalmology"]},
+  id:{q:"Video mana yang menjelaskan mekanisme stem cell homing?",opts:["Lihat video di atas — klik untuk menonton","Video tentang kardiologi","Video tentang dermatologi","Video tentang oftalmologi"]},
+  answer:0,topic:1,
+  video:"https://www.youtube.com/watch?v=h0VkXOWvE2I",
+  videoCaption:"Cell Signaling and Homing Pathways",
+  videoSource:"Source: YouTube"
+},
+
+// ===== TOPIC 2: Stem Cell Regenerative Mechanism =====
+{
+  en:{q:"What is the primary mechanism by which stem cells promote tissue regeneration?",opts:["Direct replacement of damaged cells and paracrine signaling","Only through cell division","By producing antibiotics","By destroying infected cells"]},
+  id:{q:"Mekanisme utama sel punca mempromosikan regenerasi jaringan adalah?",opts:["Penggantian langsung sel yang rusak dan sinyal parakrin","Hanya melalui pembelahan sel","Dengan menghasilkan antibiotik","Dengan menghancurkan sel yang terinfeksi"]},
+  answer:0,topic:2
+},
+{
+  en:{q:"Which growth factor is commonly secreted by mesenchymal stem cells (MSCs) to promote regeneration?",opts:["Epidermal Growth Factor (EGF)","Vascular Endothelial Growth Factor (VEGF)","Insulin-like Growth Factor (IGF)","All of the above"]},
+  id:{q:"Faktor pertumbuhan mana yang biasanya disekresikan oleh MSC untuk mempromosikan regenerasi?",opts:["Epidermal Growth Factor (EGF)","Vascular Endothelial Growth Factor (VEGF)","Insulin-like Growth Factor (IGF)","Semua di atas"]},
+  answer:3,topic:2
+},
+{
+  en:{q:"Which of the following is a paracrine factor secreted by stem cells that promotes angiogenesis?",opts:["Hepatocyte Growth Factor (HGF)","Fibroblast Growth Factor (FGF)","VEGF (Vascular Endothelial Growth Factor)","All of the above"]},
+  id:{q:"Faktor parakrin mana yang disekresikan oleh sel punca yang mempromosikan angiogenesis?",opts:["Hepatocyte Growth Factor (HGF)","Fibroblast Growth Factor (FGF)","VEGF (Vascular Endothelial Growth Factor)","Semua di atas"]},
+  answer:3,topic:2,
+  image:"https://smart.servier.com/wp-content/uploads/2016/10/adn_01.png",
+  imageCaption:"DNA structure — the genetic blueprint directing stem cell differentiation",
+  imageSource:"Image: Servier Medical Art (https://smart.servier.com/), CC BY 4.0"
+},
+{
+  en:{q:"What is the role of exosomes in stem cell-mediated regeneration?",opts:["They carry waste products out of the cell","They transport bioactive molecules including miRNAs and proteins to recipient cells","They prevent cell communication","They only function in immune cells"]},
+  id:{q:"Peran eksosom dalam regenerasi yang dimediasi sel punca adalah?",opts:["Membawa produk limbah keluar sel","Mengangkut molekul bioaktif termasuk miRNA dan protein ke sel penerima","Mencegah komunikasi sel","Hanya berfungsi pada sel imun"]},
+  answer:1,topic:2
+},
+{
+  en:{q:"Which video explains stem cell regenerative mechanisms?",opts:["See the video above — click to watch","A video about anatomy","A video about chemistry","A video about physics"]},
+  id:{q:"Video mana yang menjelaskan mekanisme regenerasi sel punca?",opts:["Lihat video di atas — klik untuk menonton","Video tentang anatomi","Video tentang kimia","Video tentang fisika"]},
+  answer:0,topic:2,
+  video:"https://www.youtube.com/watch?v=RMV130vU8gA",
+  videoCaption:"Tissue Engineering and Regenerative Medicine",
+  videoSource:"Source: YouTube"
+},
+
+// ===== TOPIC 3: Stem Cell Derived Regenerative Mechanism =====
+{
+  en:{q:"What distinguishes stem cell-derived regeneration from endogenous repair?",opts:["Stem cell-derived uses transplanted cells while endogenous relies on resident progenitors","They are identical processes","Endogenous repair is always more effective","Stem cell-derived does not involve cell differentiation"]},
+  id:{q:"Apa yang membedakan regenerasi yang berasal dari sel punca dari perbaikan endogen?",opts:["Regenerasi sel punca menggunakan sel yang ditransplantasikan sementara endogen bergantung pada progenitor yang sudah ada","Proses identik","Perbaikan endogen selalu lebih efektif","Regenerasi sel punca tidak melibatkan diferensiasi sel"]},
+  answer:0,topic:3
+},
+{
+  en:{q:"Which stem cell-derived product is used in cartilage regeneration?",opts:["Platelet-rich plasma (PRP)","Autologous chondrocyte implantation (ACI)","Corticosteroid injections","Antibiotics"]},
+  id:{q:"Produk turunan sel punca mana yang digunakan dalam regenerasi kartilago?",opts:["Platelet-rich plasma (PRP)","Autologous chondrocyte implantation (ACI)","Suntikan kortikosteroid","Antibiotik"]},
+  answer:1,topic:3
+},
+{
+  en:{q:"What is the key advantage of using induced pluripotent stem cells (iPSCs) in regeneration?",opts:["They are less expensive than ESCs","They can be patient-specific, reducing immune rejection risk","They only come from embryos","They cannot differentiate into all cell types"]},
+  id:{q:"Apa keunggulan utama menggunakan iPSC dalam regenerasi?",opts:["Lebih murah dari ESC","Bisa spesifik pasien, mengurangi risiko penolakan imun","Hanya berasal dari embrio","Tidak bisa diferensiasi menjadi semua jenis sel"]},
+  answer:1,topic:3,
+  image:"https://smart.servier.com/wp-content/uploads/2016/10/cellule_osseuse_01.png",
+  imageCaption:"Bone cells — osteoblasts and osteocytes involved in skeletal regeneration",
+  imageSource:"Image: Servier Medical Art (https://smart.servier.com/), CC BY 4.0"
+},
+{
+  en:{q:"Which technique is commonly used to generate patient-specific iPSCs?",opts:["Somatic cell nuclear transfer","Retroviral delivery of Yamanaka factors (Oct4, Sox2, Klf4, c-Myc)","Chemical only reprogramming","Bacterial transformation"]},
+  id:{q:"Teknik mana yang umum digunakan untuk menghasilkan iPSC spesifik pasien?",opts:["Transfer nukleus sel somatik","Pengiriman retroviral faktor Yamanaka (Oct4, Sox2, Klf4, c-Myc)","Rekemrograman kimia saja","Transformasi bakteri"]},
+  answer:1,topic:3
+},
+{
+  en:{q:"Which video explains stem cell-derived regenerative therapies?",opts:["See the video above — click to watch","A video about dentistry","A video about veterinary medicine","A video about law"]},
+  id:{q:"Video mana yang menjelaskan terapi regeneratif berbasis sel punca?",opts:["Lihat video di atas — klik untuk menonton","Video tentang kedokteran gigi","Video tentang kedokteran hewan","Video tentang hukum"]},
+  answer:0,topic:3,
+  video:"https://www.youtube.com/watch?v=Tg76jhm8KPI",
+  videoCaption:"iPSC Technology and Regenerative Medicine",
+  videoSource:"Source: YouTube"
+},
+
+// ===== TOPIC 4: Stem Cell in Diabetes Mellitus Type 1 =====
+{
+  en:{q:"In Type 1 Diabetes, which cells are destroyed by autoimmune attack?",opts:["Alpha cells of the pancreas","Beta cells of the islets of Langerhans","Delta cells","Exocrine pancreatic cells"]},
+  id:{q:"Pada Diabetes Tipe 1, sel mana yang dihancurkan oleh serangan autoimun?",opts:["Sel alfa pankreas","Sel beta pulau Langerhans","Sel delta","Sel pankreas eksokrin"]},
+  answer:1,topic:4
+},
+{
+  en:{q:"How can stem cells potentially treat Type 1 Diabetes?",opts:["By producing insulin-independent of the immune system","By regenerating destroyed beta cells and modulating immune response","By replacing the entire pancreas","By destroying all immune cells"]},
+  id:{q:"Bagaimana sel punca berpotensi mengobati Diabetes Tipe 1?",opts:["Dengan menghasilkan insulin tanpa bergantung pada sistem imun","Dengan meregenerasi sel beta yang hancur dan memodulasi respons imun","Dengan mengganti seluruh pankreas","Dengan menghancurkan semua sel imun"]},
+  answer:1,topic:4
+},
+{
+  en:{q:"Which type of stem cell is most studied for Type 1 Diabetes therapy?",opts:["Neural stem cells","Mesenchymal stem cells (MSCs)","Satellite cells","Hepatic stem cells"]},
+  id:{q:"Jenis sel punca mana yang paling banyak diteliti untuk terapi Diabetes Tipe 1?",opts:["Sel punca neural","Sel punca mesenkimal (MSC)","Sel satelit","Sel punca hepatik"]},
+  answer:1,topic:4,
+  image:"https://smart.servier.com/wp-content/uploads/2016/10/pancreas_01.png",
+  imageCaption:"Pancreas anatomy — site of insulin-producing beta cells targeted in T1D",
+  imageSource:"Image: Servier Medical Art (https://smart.servier.com/), CC BY 4.0"
+},
+{
+  en:{q:"What is the main challenge in using stem cells for Type 1 Diabetes?",opts:["Stem cells cannot differentiate into beta cells","Autoimmune destruction may attack transplanted beta cells","Stem cells are too expensive","Stem cells cannot survive in the body"]},
+  id:{q:"Tantangan utama penggunaan sel punca untuk Diabetes Tipe 1 adalah?",opts:["Sel punca tidak bisa diferensiasi menjadi sel beta","Destruksi autoimun mungkin menyerang sel beta yang ditransplantasikan","Sel punca terlalu mahal","Sel punca tidak bisa bertahan di tubuh"]},
+  answer:1,topic:4
+},
+{
+  en:{q:"Which video explains stem cell approaches for Type 1 Diabetes?",opts:["See the video above — click to watch","A video about orthopedics","A video about psychiatry","A video about cardiology"]},
+  id:{q:"Video mana yang menjelaskan pendekatan sel punca untuk Diabetes Tipe 1?",opts:["Lihat video di atas — klik untuk menonton","Video tentang ortopedi","Video tentang psikiatri","Video tentang kardiologi"]},
+  answer:0,topic:4,
+  video:"https://www.youtube.com/watch?v=0aGMiYVRg_E",
+  videoCaption:"Stem Cells and Diabetes Research",
+  videoSource:"Source: YouTube"
+},
+
+// ===== TOPIC 5: Stem Cell in Diabetes Mellitus Type 2 =====
+{
+  en:{q:"What is the primary pathophysiology of Type 2 Diabetes?",opts:["Autoimmune destruction of beta cells","Insulin resistance and relative insulin deficiency","Excessive glucagon production","Viral infection of the pancreas"]},
+  id:{q:"Patofisiologi utama Diabetes Tipe 2 adalah?",opts:["Destruksi autoimun sel beta","Resistensi insulin dan defisiensi insulin relatif","Produksi glukagon berlebihan","Infeksi virus pankreas"]},
+  answer:1,topic:5
+},
+{
+  en:{q:"How can mesenchymal stem cells (MSCs) help in Type 2 Diabetes?",opts:["By producing insulin directly","By improving insulin sensitivity and reducing inflammation","By destroying fat cells","By replacing liver cells"]},
+  id:{q:"Bagaimana MSC dapat membantu pada Diabetes Tipe 2?",opts:["Dengan menghasilkan insulin langsung","Dengan meningkatkan sensitivitas insulin dan mengurangi peradangan","Dengan menghancurkan sel lemak","Dengan mengganti sel hati"]},
+  answer:1,topic:5
+},
+{
+  en:{q:"Which cytokine is reduced by MSC therapy in Type 2 Diabetes?",opts:["Anti-inflammatory IL-10","Pro-inflammatory TNF-α","Insulin","Glucagon"]},
+  id:{q:"Sitokin mana yang berkurang oleh terapi MSC pada Diabetes Tipe 2?",opts:["Anti-inflamasi IL-10","Pro-inflamasi TNF-α","Insulin","Glukagon"]},
+  answer:1,topic:5,
+  image:"https://smart.servier.com/wp-content/uploads/2016/10/pancreas_01.png",
+  imageCaption:"Pancreas and islets — target organ in Type 2 Diabetes management",
+  imageSource:"Image: Servier Medical Art (https://smart.servier.com/), CC BY 4.0"
+},
+{
+  en:{q:"What is the role of adipose-derived stem cells (ADSCs) in Type 2 Diabetes?",opts:["They worsen insulin resistance","They improve metabolic parameters and reduce inflammation","They have no therapeutic effect","They only work in Type 1 Diabetes"]},
+  id:{q:"Peran sel punca yang berasal dari lemak (ADSCs) pada Diabetes Tipe 2 adalah?",opts:["Memperburuk resistensi insulin","Meningkatkan parameter metabolik dan mengurangi peradangan","Tidak memiliki efek terapeutik","Hanya bekerja pada Diabetes Tipe 1"]},
+  answer:1,topic:5
+},
+{
+  en:{q:"Which video explains stem cell therapy for Type 2 Diabetes?",opts:["See the video above — click to watch","A video about neurology","A video about dermatology","A video about ophthalmology"]},
+  id:{q:"Video mana yang menjelaskan terapi sel punca untuk Diabetes Tipe 2?",opts:["Lihat video di atas — klik untuk menonton","Video tentang neurologi","Video tentang dermatologi","Video tentang oftalmologi"]},
+  answer:0,topic:5,
+  video:"https://www.youtube.com/watch?v=W45U1pslKVI",
+  videoCaption:"Metabolic Disease and Stem Cell Therapies",
+  videoSource:"Source: YouTube"
+},
+
+// ===== TOPIC 6: Stem Cell in Osteogenesis Disease =====
+{
+  en:{q:"What is Osteogenesis Imperfecta (OI)?",opts:["A bone disease characterized by fragile bones that break easily","A bone infection","A bone tumor","A normal aging process"]},
+  id:{q:"Apa itu Osteogenesis Imperfecta (OI)?",opts:["Penyakit tulang yang ditandai oleh tulang rapuh yang mudah patah","Infeksi tulang","Tumor tulang","Proses penuaan normal"]},
+  answer:0,topic:6
+},
+{
+  en:{q:"How can mesenchymal stem cells help in osteogenesis disorders?",opts:["By producing collagen to strengthen bone matrix","By destroying bone tissue","By preventing bone growth","By causing bone inflammation"]},
+  id:{q:"Bagaimana MSC dapat membantu pada gangguan osteogenesis?",opts:["Dengan menghasilkan kolagen untuk memperkuat matriks tulang","Dengan menghancurkan jaringan tulang","Dengan mencegah pertumbuhan tulang","Dengan menyebabkan peradangan tulang"]},
+  answer:0,topic:6
+},
+{
+  en:{q:"Which stem cell source is most commonly used for bone tissue engineering?",opts:["Embryonic stem cells","Bone marrow-derived mesenchymal stem cells","Neural stem cells","Hematopoietic stem cells only"]},
+  id:{q:"Sumber sel punca mana yang paling umum digunakan untuk teknik jaringan tulang?",opts:["Sel punca embrio","MSC yang berasal dari sumsum tulang","Sel punca neural","Hanya sel punca hematopoietik"]},
+  answer:1,topic:6,
+  image:"https://smart.servier.com/wp-content/uploads/2016/10/cellule_osseuse_01.png",
+  imageCaption:"Bone cells — osteoblasts responsible for bone formation and repair",
+  imageSource:"Image: Servier Medical Art (https://smart.servier.com/), CC BY 4.0"
+},
+{
+  en:{q:"What growth factor is essential for osteogenic differentiation of stem cells?",opts:["Nerve Growth Factor (NGF)","Bone Morphogenetic Protein (BMP)","Epidermal Growth Factor (EGF)","Platelet-Derived Growth Factor (PDGF)"]},
+  id:{q:"Faktor pertumbuhan apa yang penting untuk diferensiasi osteogenik sel punca?",opts:["Nerve Growth Factor (NGF)","Bone Morphogenetic Protein (BMP)","Epidermal Growth Factor (EGF)","Platelet-Derived Growth Factor (PDGF)"]},
+  answer:1,topic:6
+},
+{
+  en:{q:"Which video explains stem cell therapy for bone diseases?",opts:["See the video above — click to watch","A video about gastroenterology","A video about urology","A video about psychiatry"]},
+  id:{q:"Video mana yang menjelaskan terapi sel punca untuk penyakit tulang?",opts:["Lihat video di atas — klik untuk menonton","Video tentang gastroenterologi","Video tentang urologi","Video tentang psikiatri"]},
+  answer:0,topic:6,
+  video:"https://www.youtube.com/watch?v=UKgbfxPTn_s",
+  videoCaption:"Bone Regeneration and Stem Cell Therapy",
+  videoSource:"Source: YouTube"
+},
+
+// ===== TOPIC 7: Stem Cell in Wound Healing =====
+{
+  en:{q:"What are the four phases of wound healing?",opts:["Hemostasis, Inflammation, Proliferation, Remodeling","Bleeding, Infection, Scarring, Death","Inflammation only","Proliferation only"]},
+  id:{q:"Apa empat fase penyembuhan luka?",opts:["Hemostasis, Peradangan, Proliferasi, Pemodelan","Pendarahan, Infeksi, Jaringan parut, Kematian","Hanya peradangan","Hanya proliferasi"]},
+  answer:0,topic:7
+},
+{
+  en:{q:"How do mesenchymal stem cells contribute to wound healing?",opts:["By secreting growth factors that promote cell proliferation and angiogenesis","By destroying wound tissue","By preventing blood clotting","By causing inflammation"]},
+  id:{q:"Bagaimana MSC berkontribusi pada penyembuhan luka?",opts:["Dengan mensekresikan faktor pertumbuhan yang mempromosikan proliferasi sel dan angiogenesis","Dengan menghancurkan jaringan luka","Dengan mencegah pembekuan darah","Dengan menyebabkan peradangan"]},
+  answer:0,topic:7
+},
+{
+  en:{q:"Which type of stem cell is found in the skin and contributes to wound repair?",opts:["Hematopoietic stem cells","Epidermal stem cells","Neural stem cells","Hepatic stem cells"]},
+  id:{q:"Jenis sel punca mana yang ditemukan di kulit dan berkontribusi pada perbaikan luka?",opts:["Sel punca hematopoietik","Sel punca epidermal","Sel punca neural","Sel punca hepatik"]},
+  answer:1,topic:7,
+  image:"https://smart.servier.com/wp-content/uploads/2016/10/tissu_cicatriciel.png",
+  imageCaption:"Scar tissue — showing the result of wound healing and tissue remodeling",
+  imageSource:"Image: Servier Medical Art (https://smart.servier.com/), CC BY 4.0"
+},
+{
+  en:{q:"What role do platelet-derived growth factors play in wound healing with stem cells?",opts:["They inhibit stem cell migration","They stimulate stem cell proliferation and differentiation at the wound site","They prevent angiogenesis","They cause tissue destruction"]},
+  id:{q:"Peran apa yang dimainkan faktor pertumbuhan yang berasal dari platelet dalam penyembuhan luka dengan sel punca?",opts:["Menghambat migrasi sel punca","Merangsang proliferasi dan diferensiasi sel punca di lokasi luka","Mencegah angiogenesis","Menyebabkan destruksi jaringan"]},
+  answer:1,topic:7
+},
+{
+  en:{q:"Which video explains stem cell applications in wound healing?",opts:["See the video above — click to watch","A video about dentistry","A video about cardiology","A video about neurology"]},
+  id:{q:"Video mana yang menjelaskan aplikasi sel punca dalam penyembuhan luka?",opts:["Lihat video di atas — klik untuk menonton","Video tentang kedokteran gigi","Video tentang kardiologi","Video tentang neurologi"]},
+  answer:0,topic:7,
+  video:"https://www.youtube.com/watch?v=xHIzfkbj82U",
+  videoCaption:"Wound Healing Mechanisms and Stem Cell Therapy",
+  videoSource:"Source: YouTube"
+},
+
+// ===== TOPIC 8: Stem Cell and Cancer =====
+{
+  en:{q:"What is the cancer stem cell (CSC) hypothesis?",opts:["All cancer cells are stem cells","A subpopulation of cancer cells with stem-like properties drives tumor growth and recurrence","Cancer cannot come from stem cells","Stem cells always become cancer"]},
+  id:{q:"Apa hipotesis sel punca kanker (CSC)?",opts:["Semua sel kanker adalah sel punca","Subpopulasi sel kanker dengan sifat seperti punca mendorong pertumbuhan tumor dan kekambuhan","Kanker tidak bisa berasal dari sel punca","Sel punca selalu menjadi kanker"]},
+  answer:1,topic:8
+},
+{
+  en:{q:"Which marker is commonly used to identify cancer stem cells?",opts:["CD34","CD133 ( prominin-1 )","CD45","CD14"]},
+  id:{q:"Penanda mana yang umum digunakan untuk mengidentifikasi sel punca kanker?",opts:["CD34","CD133 (prominin-1)","CD45","CD14"]},
+  answer:1,topic:8
+},
+{
+  en:{q:"How can stem cells potentially contribute to cancer development?",opts:["Through mutations in stem cell self-renewal pathways","By preventing all cell division","By strengthening the immune system","By destroying all cancer cells"]},
+  id:{q:"Bagaimana sel punca berpotensi berkontribusi pada perkembangan kanker?",opts:["Melalui mutasi pada jalur pembaruan diri sel punca","Dengan mencegah semua pembelahan sel","Dengan memperkuat sistem imun","Dengan menghancurkan semua sel kanker"]},
+  answer:0,topic:8,
+  image:"https://smart.servier.com/wp-content/uploads/2016/10/cancer_01.png",
+  imageCaption:"Cancer cells — uncontrolled proliferation driven by cancer stem cells",
+  imageSource:"Image: Servier Medical Art (https://smart.servier.com/), CC BY 4.0"
+},
+{
+  en:{q:"What is the role of Wnt signaling in cancer stem cells?",opts:["It inhibits all cell growth","It maintains stemness and promotes self-renewal of cancer stem cells","It has no role in cancer","It only functions in normal cells"]},
+  id:{q:"Peran jalur Wnt dalam sel punca kanker adalah?",opts:["Menghambat semua pertumbuhan sel","Mempertahankan sifat punca dan mempromosikan pembaruan diri sel punca kanker","Tidak ada peran dalam kanker","Hanya berfungsi pada sel normal"]},
+  answer:1,topic:8
+},
+{
+  en:{q:"Which video explains the relationship between stem cells and cancer?",opts:["See the video above — click to watch","A video about dermatology","A video about ophthalmology","A video about gastroenterology"]},
+  id:{q:"Video mana yang menjelaskan hubungan antara sel punca dan kanker?",opts:["Lihat video di atas — klik untuk menonton","Video tentang dermatologi","Video tentang oftalmologi","Video tentang gastroenterologi"]},
+  answer:0,topic:8,
+  video:"https://www.youtube.com/watch?v=OXpxSTiYbyQ",
+  videoCaption:"Cancer Stem Cells — Biology and Therapy",
+  videoSource:"Source: YouTube"
+},
+
+// ===== TOPIC 9: Stem Cell and Neuronal Disease =====
+{
+  en:{q:"Which neurodegenerative disease is characterized by loss of dopaminergic neurons in the substantia nigra?",opts:["Alzheimer's disease","Parkinson's disease","Multiple sclerosis","Epilepsy"]},
+  id:{q:"Penyakit neurodegeneratif mana yang ditandai oleh kehilangan neuron dopaminergik di substansia nigra?",opts:["Penyakit Alzheimer","Penyakit Parkinson","Multiple sklerosis","Epilepsi"]},
+  answer:1,topic:9
+},
+{
+  en:{q:"How can neural stem cells potentially help in Parkinson's disease?",opts:["By regenerating dopaminergic neurons","By destroying all brain cells","By producing insulin","By preventing heart disease"]},
+  id:{q:"Bagaimana sel punca neural berpotensi membantu pada Penyakit Parkinson?",opts:["Dengan meregenerasi neuron dopaminergik","Dengan menghancurkan semua sel otak","Dengan menghasilkan insulin","Dengan mencegah penyakit jantung"]},
+  answer:0,topic:9
+},
+{
+  en:{q:"What is the main challenge in using stem cells for neurodegenerative diseases?",opts:["Stem cells cannot cross the blood-brain barrier","Ensuring proper differentiation and integration into neural circuits","Stem cells are too large for the brain","Stem cells only work in the spine"]},
+  id:{q:"Tantangan utama penggunaan sel punca untuk penyakit neurodegeneratif adalah?",opts:["Sel punca tidak bisa menembus sawar darah-otak","Memastikan diferensiasi yang tepat dan integrasi ke dalam sirkuit neural","Sel punca terlalu besar untuk otak","Sel punca hanya bekerja di tulang belakang"]},
+  answer:1,topic:9,
+  image:"https://smart.servier.com/wp-content/uploads/2016/10/Neurone012.png",
+  imageCaption:"Neuron structure — the cells targeted in neurodegenerative diseases",
+  imageSource:"Image: Servier Medical Art (https://smart.servier.com/), CC BY 4.0"
+},
+{
+  en:{q:"Which factor is crucial for neuronal differentiation of stem cells?",opts:["Bone Morphogenetic Protein (BMP)","Brain-Derived Neurotrophic Factor (BDNF)","Epidermal Growth Factor (EGF)","Vascular Endothelial Growth Factor (VEGF)"]},
+  id:{q:"Faktor mana yang penting untuk diferensiasi neuronal sel punca?",opts:["Bone Morphogenetic Protein (BMP)","Brain-Derived Neurotrophic Factor (BDNF)","Epidermal Growth Factor (EGF)","Vascular Endothelial Growth Factor (VEGF)"]},
+  answer:1,topic:9
+},
+{
+  en:{q:"Which video explains stem cell therapy for neurodegenerative diseases?",opts:["See the video above — click to watch","A video about cardiology","A video about dermatology","A video about ophthalmology"]},
+  id:{q:"Video mana yang menjelaskan terapi sel punca untuk penyakit neurodegeneratif?",opts:["Lihat video di atas — klik untuk menonton","Video tentang kardiologi","Video tentang dermatologi","Video tentang oftalmologi"]},
+  answer:0,topic:9,
+  video:"https://www.youtube.com/watch?v=_otI7IrrHLo",
+  videoCaption:"Neural Stem Cells and Neurodegeneration",
+  videoSource:"Source: YouTube"
+},
+
+// ===== TOPIC 10: Stem Cell and ADHD =====
+{
+  en:{q:"What is Attention Deficit Hyperactivity Disorder (ADHD)?",opts:["A learning disability caused by poor teaching","A neurodevelopmental disorder affecting attention, impulse control, and executive function","A physical disability","A vision problem"]},
+  id:{q:"Apa itu Attention Deficit Hyperactivity Disorder (ADHD)?",opts:["Gangguan belajar yang disebabkan oleh pengajaran yang buruk","Gangguan perkembangan saraf yang mempengaruhi perhatian, kontrol impuls, dan fungsi eksekutif","Disabilitas fisik","Masalah penglihatan"]},
+  answer:1,topic:10
+},
+{
+  en:{q:"How might stem cells potentially help in ADHD treatment?",opts:["By regenerating dopaminergic and noradrenergic pathways","By destroying brain cells","By producing antibiotics","By preventing all neurotransmitter release"]},
+  id:{q:"Bagaimana sel punca berpotensi membantu pengobatan ADHD?",opts:["Dengan meregenerasi jalur dopaminergik dan noradrenergik","Dengan menghancurkan sel otak","Dengan menghasilkan antibiotik","Dengan mencegah semua pelepasan neurotransmitter"]},
+  answer:0,topic:10
+},
+{
+  en:{q:"Which neurotransmitter system is primarily affected in ADHD?",opts:["Serotonin system only","Dopamine and norepinephrine systems","Acetylcholine system only","GABA system only"]},
+  id:{q:"Sistem neurotransmitter mana yang terutama terpengaruh pada ADHD?",opts:["Hanya sistem serotonin","Sistem dopamin dan norepinefrin","Hanya sistem asetilkolin","Hanya sistem GABA"]},
+  answer:1,topic:10,
+  image:"https://smart.servier.com/wp-content/uploads/2016/10/Neurone012.png",
+  imageCaption:"Neuron with neurotransmitter pathways — dopamine signaling disrupted in ADHD",
+  imageSource:"Image: Servier Medical Art (https://smart.servier.com/), CC BY 4.0"
+},
+{
+  en:{q:"What role do mesenchymal stem cells play in neuroinflammation related to ADHD?",opts:["They promote neuroinflammation","They modulate immune response and reduce neuroinflammation","They have no effect on inflammation","They destroy all immune cells"]},
+  id:{q:"Peran apa yang dimainkan MSC dalam neuroinflamasi terkait ADHD?",opts:["Mempromosikan neuroinflamasi","Memodulasi respons imun dan mengurangi neuroinflamasi","Tidak ada efek pada peradangan","Menghancurkan semua sel imun"]},
+  answer:1,topic:10
+},
+{
+  en:{q:"Which video explains ADHD mechanisms and potential stem cell therapies?",opts:["See the video above — click to watch","A video about surgery","A video about ophthalmology","A video about dermatology"]},
+  id:{q:"Video mana yang menjelaskan mekanisme ADHD dan potensi terapi sel punca?",opts:["Lihat video di atas — klik untuk menonton","Video tentang bedah","Video tentang oftalmologi","Video tentang dermatologi"]},
+  answer:0,topic:10,
+  video:"https://www.youtube.com/watch?v=gR84OJ_EGxk",
+  videoCaption:"Neurodevelopment and Stem Cell Research",
+  videoSource:"Source: YouTube"
+},
+
+// ===== TOPIC 11: Stem Cell and CKD =====
+{
+  en:{q:"What is Chronic Kidney Disease (CKD)?",opts:["A sudden kidney infection","A progressive loss of kidney function over time","A kidney stone condition","A kidney tumor"]},
+  id:{q:"Apa itu Chronic Kidney Disease (CKD)?",opts:["Infeksi ginjal yang tiba-tiba","Penurunan progresif fungsi ginjal dari waktu ke waktu","Kondisi batu ginjal","Tumor ginjal"]},
+  answer:1,topic:11
+},
+{
+  en:{q:"How can mesenchymal stem cells help in CKD?",opts:["By regenerating damaged renal tubular cells and reducing fibrosis","By destroying kidney tissue","By preventing all urine production","By causing kidney inflammation"]},
+  id:{q:"Bagaimana MSC dapat membantu pada CKD?",opts:["Dengan meregenerasi sel tubulus ginjal yang rusak dan mengurangi fibrosis","Dengan menghancurkan jaringan ginjal","Dengan mencegah semua produksi urin","Dengan menyebabkan peradangan ginjal"]},
+  answer:0,topic:11
+},
+{
+  en:{q:"Which growth factor is important for kidney regeneration by stem cells?",opts:["Nerve Growth Factor (NGF)","Hepatocyte Growth Factor (HGF)","Epidermal Growth Factor (EGF)","Both B and C"]},
+  id:{q:"Faktor pertumbuhan mana yang penting untuk regenerasi ginjal oleh sel punca?",opts:["Nerve Growth Factor (NGF)","Hepatocyte Growth Factor (HGF)","Epidermal Growth Factor (EGF)","Baik B maupun C"]},
+  answer:3,topic:11,
+  image:"https://smart.servier.com/wp-content/uploads/2016/10/rein_01.png",
+  imageCaption:"Kidney anatomy — organ targeted for regeneration in CKD therapy",
+  imageSource:"Image: Servier Medical Art (https://smart.servier.com/), CC BY 4.0"
+},
+{
+  en:{q:"What is the role of exosomes from MSCs in kidney repair?",opts:["They carry waste out of cells","They deliver miRNAs and proteins that promote anti-fibrotic and regenerative effects","They prevent cell communication","They only function in the liver"]},
+  id:{q:"Peran eksosom dari MSC dalam perbaikan ginjal adalah?",opts:["Membawa limbah keluar sel","Mengirimkan miRNA dan protein yang mempromosikan efek anti-fibrotik dan regeneratif","Mencegah komunikasi sel","Hanya berfungsi di hati"]},
+  answer:1,topic:11
+},
+{
+  en:{q:"Which video explains stem cell therapy for kidney disease?",opts:["See the video above — click to watch","A video about cardiology","A video about ophthalmology","A video about dermatology"]},
+  id:{q:"Video mana yang menjelaskan terapi sel punca untuk penyakit ginjal?",opts:["Lihat video di atas — klik untuk menonton","Video tentang kardiologi","Video tentang oftalmologi","Video tentang dermatologi"]},
+  answer:0,topic:11,
+  video:"https://www.youtube.com/watch?v=ECILVABYPPI",
+  videoCaption:"Kidney Disease and Stem Cell Approaches",
+  videoSource:"Source: YouTube"
+},
+
+// ===== TOPIC 12: Stem Cell, Respiratory and Cardiovascular Disease =====
+{
+  en:{q:"How can stem cells help in myocardial infarction (heart attack)?",opts:["By regenerating cardiomyocytes and promoting angiogenesis","By destroying heart tissue","By preventing blood flow","By causing heart inflammation"]},
+  id:{q:"Bagaimana sel punca dapat membantu pada infark miokard (serangan jantung)?",opts:["Dengan meregenerasi kardiomiosit dan mempromosikan angiogenesis","Dengan menghancurkan jaringan jantung","Dengan mencegah aliran darah","Dengan menyebabkan peradangan jantung"]},
+  answer:0,topic:12
+},
+{
+  en:{q:"Which type of stem cell is most studied for cardiac repair?",opts:["Neural stem cells","Bone marrow-derived mesenchymal stem cells","Epidermal stem cells","Hepatic stem cells"]},
+  id:{q:"Jenis sel punca mana yang paling banyak diteliti untuk perbaikan kardiovaskular?",opts:["Sel punca neural","MSC yang berasal dari sumsum tulang","Sel punca epidermal","Sel punca hepatik"]},
+  answer:1,topic:12
+},
+{
+  en:{q:"How can stem cells potentially help in lung diseases like COPD?",opts:["By regenerating damaged alveolar epithelial cells","By destroying lung tissue","By preventing breathing","By causing lung inflammation"]},
+  id:{q:"Bagaimana sel punca berpotensi membantu pada penyakit paru seperti PPOK?",opts:["Dengan meregenerasi sel epitel alveolar yang rusak","Dengan menghancurkan jaringan paru","Dengan mencegah pernapasan","Dengan menyebabkan peradangan paru"]},
+  answer:0,topic:12,
+  image:"https://smart.servier.com/wp-content/uploads/2016/10/coeur.png",
+  imageCaption:"Heart anatomy — target organ for cardiovascular stem cell therapy",
+  imageSource:"Image: Servier Medical Art (https://smart.servier.com/), CC BY 4.0"
+},
+{
+  en:{q:"What is the role of VEGF secreted by stem cells in cardiovascular repair?",opts:["It inhibits blood vessel formation","It promotes angiogenesis and new blood vessel formation","It destroys existing blood vessels","It has no role in repair"]},
+  id:{q:"Peran VEGF yang disekresikan oleh sel punca dalam perbaikan kardiovaskular adalah?",opts:["Menghambat pembentukan pembuluh darah","Mempromosikan angiogenesis dan pembentukan pembuluh darah baru","Menghancurkan pembuluh darah yang ada","Tidak ada peran dalam perbaikan"]},
+  answer:1,topic:12
+},
+{
+  en:{q:"Which video explains stem cell applications in cardiovascular and respiratory diseases?",opts:["See the video above — click to watch","A video about dermatology","A video about ophthalmology","A video about gastroenterology"]},
+  id:{q:"Video mana yang menjelaskan aplikasi sel punca pada penyakit kardiovaskular dan pernapasan?",opts:["Lihat video di atas — klik untuk menonton","Video tentang dermatologi","Video tentang oftalmologi","Video tentang gastroenterologi"]},
+  answer:0,topic:12,
+  video:"https://www.youtube.com/watch?v=WjYSgcNgBOk",
+  videoCaption:"Cardiovascular and Respiratory Stem Cell Therapies",
+  videoSource:"Source: YouTube"
+},
+
+// ===== TOPIC 13: Stem Cell in Regenerative Therapy Research =====
+{
+  en:{q:"What is the current status of stem cell therapy in clinical practice?",opts:["Fully approved for all diseases","Some therapies are approved, many are still in clinical trials","Not approved for any use","Only available in research labs"]},
+  id:{q:"Apa status terkini terapi sel punca dalam praktik klinis?",opts:["Sudah disetujui penuh untuk semua penyakit","Beberapa terapi sudah disetujui, banyak masih dalam uji klinis","Tidak disetujui untuk penggunaan apa pun","Hanya tersedia di laboratorium penelitian"]},
+  answer:1,topic:13
+},
+{
+  en:{q:"Which country has been a leader in stem cell therapy research and clinical applications?",opts:["Only the United States","Japan, United States, and South Korea","No country has made progress","Only European countries"]},
+  id:{q:"Negara mana yang menjadi pemimpin dalam penelitian dan aplikasi klinis terapi sel punca?",opts:["Hanya Amerika Serikat","Jepang, Amerika Serikat, dan Korea Selatan","Tidak ada negara yang maju","Hanya negara Eropa"]},
+  answer:1,topic:13
+},
+{
+  en:{q:"What is the main ethical concern with embryonic stem cell research?",opts:["It is too expensive","Destruction of human embryos","It requires too many researchers","It is not scientifically valid"]},
+  id:{q:"Apa kekhawatiran etis utama dengan penelitian sel punca embrio?",opts:["Terlalu mahal","Penghancuran embrio manusia","Membutuhkan terlalu banyak peneliti","Tidak valid secara ilmiah"]},
+  answer:1,topic:13,
+  image:"https://smart.servier.com/wp-content/uploads/2016/10/medulla_osseuse.png",
+  imageCaption:"Bone marrow — source of hematopoietic and mesenchymal stem cells for therapy",
+  imageSource:"Image: Servier Medical Art (https://smart.servier.com/), CC BY 4.0"
+},
+{
+  en:{q:"What is the future direction of stem cell research in regenerative medicine?",opts:["Abandoning all stem cell research","Personalized medicine using iPSCs, gene editing (CRISPR), and organoids","Focusing only on animal studies","Stopping all clinical trials"]},
+  id:{q:"Apa arah masa depan penelitian sel punca dalam kedokteran regeneratif?",opts:["Meninggalkan semua penelitian sel punca","Kedokteran personal menggunakan iPSC, pengeditan gen (CRISPR), dan organoid","Fokus hanya pada studi hewan","Menghentikan semua uji klinis"]},
+  answer:1,topic:13
+},
+{
+  en:{q:"Which video explains the future of stem cell research and regenerative medicine?",opts:["See the video above — click to watch","A video about history","A video about mathematics","A video about literature"]},
+  id:{q:"Video mana yang menjelaskan masa depan penelitian sel punca dan kedokteran regeneratif?",opts:["Lihat video di atas — klik untuk menonton","Video tentang sejarah","Video tentang matematika","Video tentang sastra"]},
+  answer:0,topic:13,
+  video:"https://www.youtube.com/watch?v=K5KZ-5KZKZK",
+  videoCaption:"Future of Regenerative Medicine and Stem Cell Innovation",
+  videoSource:"Source: YouTube"
+}
+];
+
+var TOTAL_QS=QUESTIONS.length;
+var LETTERS=['A','B','C','D'];
+
+var state={lang:'id',student:null,answers:[],flags:[],currentQ:0,submitted:false,result:null,isAdmin:false,qOrder:[],optOrder:[],timerRemaining:TIMER_MINUTES*60,timerInterval:null,timerExpired:false,questionTimings:[],questionTimerStart:null,tabSwitchCount:0,answerChanges:[],sessionStartTime:null,userAgent:null};
+
+function _(en,id){return state.lang==='en'?en:id}
+function escapeHtml(str){var d=document.createElement('div');d.textContent=str;return d.innerHTML}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function shuffleArray(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=a[i];a[i]=a[j];a[j]=tmp}return a}
+
+function getSubmissions(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||[]}catch(e){return[]}}
+function saveSubmission(data){var subs=getSubmissions();subs.push(data);localStorage.setItem(STORAGE_KEY,JSON.stringify(subs))}
+function hasExistingSubmission(email,studentId){var subs=getSubmissions();for(var i=0;i<subs.length;i++){if(subs[i].email.toLowerCase()===email.toLowerCase()||subs[i].studentId.toLowerCase()===studentId.toLowerCase())return true}return false}
+
+function saveSubmissionToFirestore(data){if(!FIREBASE_ENABLED||!FIRESTORE_DB)return;var docId=(data.studentId+'_'+data.date).replace(/[^a-zA-Z0-9_-]/g,'_');FIRESTORE_DB.collection('sc_submissions').doc(docId).set(data).catch(function(e){console.warn('Firestore save failed:',e)})}
+function loadSubmissionsFromFirestore(callback){if(!FIREBASE_ENABLED||!FIRESTORE_DB){callback(null);return}FIRESTORE_DB.collection('sc_submissions').orderBy('date','desc').get().then(function(s){var arr=[];s.forEach(function(d){arr.push(d.data())});callback(arr)}).catch(function(){callback(null)})}
+
+function getSavedTheme(){try{return localStorage.getItem(THEME_KEY)}catch(e){return null}}
+function setSavedTheme(t){try{localStorage.setItem(THEME_KEY,t)}catch(e){}}
+function toggleTheme(){document.body.classList.toggle('dark');setSavedTheme(document.body.classList.contains('dark')?'dark':'light')}
+function initTheme(){var saved=getSavedTheme();if(saved==='dark')document.body.classList.add('dark')}
+
+function isAdminLoggedIn(){return sessionStorage.getItem(ADMIN_SESSION_KEY)==='true'}
+function setAdminSession(l){if(l)sessionStorage.setItem(ADMIN_SESSION_KEY,'true');else sessionStorage.removeItem(ADMIN_SESSION_KEY);state.isAdmin=l;updateAdminUI()}
+function updateAdminUI(){var lb=document.getElementById('adminLoginBtn'),pb=document.getElementById('adminPanelBtn'),lo=document.getElementById('adminLogoutBtn');if(state.isAdmin){lb.style.display='none';pb.style.display='inline-block';lo.style.display='inline-block'}else{lb.style.display='inline-block';pb.style.display='none';lo.style.display='none'}}
+
+function setLang(lang){state.lang=lang;document.getElementById('langEnBtn').classList.toggle('active',lang==='en');document.getElementById('langIdBtn').classList.toggle('active',lang==='id');var els=document.querySelectorAll('[data-en]');for(var i=0;i<els.length;i++){var el=els[i];var txt=el.getAttribute('data-'+lang);if(txt!==null){if(el.tagName==='INPUT'||el.tagName==='TEXTAREA'){if(el.type!=='submit'&&el.type!=='button')el.placeholder=txt}else{el.textContent=txt}}}var active=document.querySelector('.page.active');if(active){if(active.id==='pageTest')renderQuestion();else if(active.id==='pageReview')renderReviewPage();else if(active.id==='pageResult'&&state.result)renderResult();else if(active.id==='pageAdmin'&&state.isAdmin)renderAdmin()}}
+
+function showPage(id){var pages=document.querySelectorAll('.page');for(var i=0;i<pages.length;i++)pages[i].classList.remove('active');document.getElementById(id).classList.add('active');var els=document.querySelectorAll('.page.active [data-en]');for(var i=0;i<els.length;i++){var el=els[i];var txt=el.getAttribute('data-'+state.lang);if(txt!==null){if(el.tagName==='INPUT'||el.tagName==='TEXTAREA'){if(el.type!=='submit'&&el.type!=='button')el.placeholder=txt}else{el.textContent=txt}}}}
+
+function showTCModal(){document.getElementById('modalTC').classList.add('show');var els=document.querySelectorAll('#modalTC [data-en]');for(var i=0;i<els.length;i++){var el=els[i];var txt=el.getAttribute('data-'+state.lang);if(txt!==null&&el.tagName!=='INPUT'&&el.tagName!=='TEXTAREA')el.textContent=txt}}
+function agreeTC(){closeModal('modalTC');document.getElementById('tcCheckbox').checked=true;document.getElementById('tcGroup').classList.remove('error');document.getElementById('errTc').classList.remove('show')}
+
+function handleRegister(){var name=document.getElementById('regName').value.trim();var email=document.getElementById('regEmail').value.trim();var studentId=document.getElementById('regStudentId').value.trim();var tcChecked=document.getElementById('tcCheckbox').checked;var valid=true;
+if(!name){document.getElementById('errName').classList.add('show');document.getElementById('regName').classList.add('error');valid=false}else{document.getElementById('errName').classList.remove('show');document.getElementById('regName').classList.remove('error')}
+var emailRe=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;if(!emailRe.test(email)){document.getElementById('errEmail').classList.add('show');document.getElementById('regEmail').classList.add('error');valid=false}else{document.getElementById('errEmail').classList.remove('show');document.getElementById('regEmail').classList.remove('error')}
+if(!studentId){document.getElementById('errStudentId').classList.add('show');document.getElementById('regStudentId').classList.add('error');valid=false}else{document.getElementById('errStudentId').classList.remove('show');document.getElementById('regStudentId').classList.remove('error')}
+if(!tcChecked){document.getElementById('tcGroup').classList.add('error');document.getElementById('errTc').classList.add('show');valid=false}else{document.getElementById('tcGroup').classList.remove('error');document.getElementById('errTc').classList.remove('show')}
+if(!valid)return;
+if(hasExistingSubmission(email,studentId)){showPage('pageBlocked');var desc=document.getElementById('blockedDesc');if(state.lang==='en')desc.textContent='This email ('+email+') or Student ID ('+studentId+') has already completed the test.';else desc.textContent='Email ('+email+') atau NIM ('+studentId+') ini sudah mengerjakan tes.';return}
+state.student={name:name,email:email,studentId:studentId};state.qOrder=[];for(var i=0;i<TOTAL_QS;i++)state.qOrder.push(i);state.qOrder=shuffleArray(state.qOrder);state.optOrder=[];for(var i=0;i<TOTAL_QS;i++)state.optOrder.push(shuffleArray([0,1,2,3]));state.answers=new Array(TOTAL_QS);state.flags=new Array(TOTAL_QS);for(var i=0;i<TOTAL_QS;i++){state.answers[i]=null;state.flags[i]=false}state.currentQ=0;state.submitted=false;state.result=null;state.timerRemaining=TIMER_MINUTES*60;state.timerExpired=false;startTest()}
+
+function startTest(){showPage('pageTest');document.getElementById('studentBadgeName').textContent=state.student.name;document.getElementById('studentBadgeId').textContent='NIM: '+state.student.studentId;state.sessionStartTime=new Date().toISOString();state.userAgent=navigator.userAgent;state.questionTimings=new Array(TOTAL_QS);state.answerChanges=[];state.tabSwitchCount=0;state.questionTimerStart=null;state._prevRenderedQ=null;for(var i=0;i<TOTAL_QS;i++)state.questionTimings[i]=0;renderSidebar();renderQuestion();startTimer()}
+
+function renderSidebar(){var grid=document.getElementById('sidebarGrid');grid.innerHTML='';for(var i=0;i<TOTAL_QS;i++){var btn=document.createElement('button');btn.className='sq-btn';if(i===state.currentQ)btn.classList.add('current');if(state.answers[i]!==null)btn.classList.add('answered');if(state.flags[i])btn.classList.add('flagged');btn.textContent=i+1;btn.type='button';btn.onclick=(function(idx){return function(){state.currentQ=idx;renderQuestion()}})(i);grid.appendChild(btn)}}
+
+function renderQuestion(){var shuffledIdx=state.currentQ;
+if(state.questionTimerStart!==null){var elapsed=(Date.now()-state.questionTimerStart)/1000;var prevQ=state._prevRenderedQ;if(prevQ!==undefined&&prevQ>=0&&prevQ<TOTAL_QS)state.questionTimings[prevQ]=(state.questionTimings[prevQ]||0)+elapsed}
+state.questionTimerStart=Date.now();state._prevRenderedQ=shuffledIdx;
+var origIdx=state.qOrder[shuffledIdx];var q=QUESTIONS[origIdx];var langData=state.lang==='en'?q.en:q.id;var optOrder=state.optOrder[shuffledIdx];
+var answered=0;for(var i=0;i<TOTAL_QS;i++){if(state.answers[i]!==null)answered++}
+document.getElementById('progressText').textContent=(shuffledIdx+1)+' / '+TOTAL_QS;document.getElementById('progressPct').textContent=Math.round((shuffledIdx+1)/TOTAL_QS*100)+'%';document.getElementById('progressFill').style.width=((shuffledIdx+1)/TOTAL_QS*100)+'%';document.getElementById('qNum').querySelector('span').textContent=_('Question '+(shuffledIdx+1),'Soal '+(shuffledIdx+1));
+
+var mediaContainer=document.getElementById('qMedia');mediaContainer.innerHTML='';
+if(q.image){mediaContainer.innerHTML='<div class="question-media-container"><img class="question-image" src="'+q.image+'" alt="'+escapeHtml(langData.q)+'" onerror="this.style.display=\'none\'">'+(q.imageCaption?'<div class="media-caption">'+escapeHtml(q.imageCaption)+'</div>':'')+(q.imageSource?'<div class="media-source">'+escapeHtml(q.imageSource)+'</div>':'')+'</div>'}
+else if(q.video){var vidId=q.video.split('/').pop();mediaContainer.innerHTML='<div class="question-media-container"><div class="question-video"><a href="'+q.video+'" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/'+vidId+'/hqdefault.jpg" alt="'+escapeHtml(q.videoCaption||'Video')+'" style="width:100%;height:100%;object-fit:cover;border-radius:8px;cursor:pointer"><div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:68px;height:48px;background:rgba(0,0,0,0.7);border-radius:12px;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" fill="white" width="32" height="32"><path d="M8 5v14l11-7z"/></svg></div></a></div>'+(q.videoCaption?'<div class="media-caption">'+escapeHtml(q.videoCaption)+'</div>':'')+(q.videoSource?'<div class="media-source">'+escapeHtml(q.videoSource)+'</div>':'')+'</div>'}
+
+document.getElementById('qText').textContent=langData.q;
+var flagBtn=document.getElementById('flagBtn');flagBtn.classList.toggle('flagged',state.flags[shuffledIdx]);flagBtn.textContent=state.flags[shuffledIdx]?'⚑':'⚐';
+var optsContainer=document.getElementById('qOptions');optsContainer.innerHTML='';
+for(var oi=0;oi<4;oi++){var displayIdx=optOrder[oi];var li=document.createElement('li');var label=document.createElement('label');label.className='option-label';if(state.answers[shuffledIdx]===displayIdx)label.className+=' selected';var checked=state.answers[shuffledIdx]===displayIdx?'checked':'';label.innerHTML='<input type="radio" name="q'+shuffledIdx+'" value="'+displayIdx+'" '+checked+'><span class="option-letter">'+LETTERS[oi]+'. </span><span>'+escapeHtml(langData.opts[displayIdx])+'</span>';label.querySelector('input').onclick=(function(qi,oi,origOi){return function(){selectOption(qi,origOi)}})(shuffledIdx,oi,displayIdx);li.appendChild(label);optsContainer.appendChild(li)}
+document.getElementById('prevBtn').style.visibility=shuffledIdx===0?'hidden':'visible';
+var nextBtn=document.getElementById('nextBtn');if(shuffledIdx===TOTAL_QS-1){nextBtn.innerHTML=_('Finish','Selesai');nextBtn.onclick=function(){showReviewPage()}}else{nextBtn.innerHTML=_('Next','Selanjutnya')+' \u2192';nextBtn.onclick=function(){navigateQ(1)}}
+renderSidebar()}
+
+function selectOption(qIdx,optIdx){var prevAnswer=state.answers[qIdx];if(prevAnswer!==null&&prevAnswer!==optIdx)state.answerChanges.push({qIdx:qIdx,from:prevAnswer,to:optIdx,timestamp:new Date().toISOString()});state.answers[qIdx]=optIdx;var labels=document.querySelectorAll('#qOptions .option-label');for(var i=0;i<labels.length;i++)labels[i].classList.toggle('selected',i===optIdx);renderSidebar()}
+
+function navigateQ(dir){var next=state.currentQ+dir;if(next<0||next>=TOTAL_QS)return;state.currentQ=next;renderQuestion()}
+function toggleFlag(){state.flags[state.currentQ]=!state.flags[state.currentQ];renderQuestion()}
+
+function startTimer(){if(state.timerInterval)clearInterval(state.timerInterval);state.timerInterval=setInterval(tick,1000);updateTimerDisplay()}
+function tick(){if(state.submitted||state.timerExpired)return;state.timerRemaining--;updateTimerDisplay();if(state.timerRemaining<=0){clearInterval(state.timerInterval);state.timerInterval=null;state.timerExpired=true;handleTimeout()}}
+function updateTimerDisplay(){var mins=Math.floor(state.timerRemaining/60);var secs=state.timerRemaining%60;var display=document.getElementById('timerDisplay');display.textContent=(mins<10?'0':'')+mins+':'+(secs<10?'0':'')+secs;display.className='timer-display';if(state.timerRemaining<=300)display.classList.add('danger');else if(state.timerRemaining<=600)display.classList.add('warning')}
+function handleTimeout(){showPage('pageResult');document.getElementById('modalTimeout').classList.add('show');var els=document.querySelectorAll('#modalTimeout [data-en]');for(var i=0;i<els.length;i++){var el=els[i];var txt=el.getAttribute('data-'+state.lang);if(txt!==null&&el.tagName!=='INPUT'&&el.tagName!=='TEXTAREA')el.textContent=txt}}
+
+function showReviewPage(){showPage('pageReview');renderReviewPage()}
+function renderReviewPage(){var grid=document.getElementById('reviewGrid');grid.innerHTML='';for(var i=0;i<TOTAL_QS;i++){var origIdx=state.qOrder[i];var q=QUESTIONS[origIdx];var langData=state.lang==='en'?q.en:q.id;var card=document.createElement('div');card.className='review-card';if(state.answers[i]!==null)card.classList.add('answered');if(state.flags[i])card.classList.add('flagged');var statusText=state.answers[i]!==null?_('Answered','Dijawab'):_('Unanswered','Kosong');var statusClass=state.answers[i]!==null?'answered':'unanswered';var flagIcon=state.flags[i]?' <span class="rc-flag">⚑</span>':'';var mediaIcon=q.image?' 📷':q.video?' 🎬':'';card.innerHTML='<div class="rc-header"><span class="rc-num">'+_('Question','Soal')+' '+(i+1)+flagIcon+mediaIcon+'</span><span class="rc-status '+statusClass+'">'+statusText+'</span></div><div class="rc-text">'+escapeHtml(langData.q)+'</div>';card.onclick=(function(idx){return function(){state.currentQ=idx;showPage('pageTest');renderQuestion()}})(i);grid.appendChild(card)}var els=document.querySelectorAll('#pageReview [data-en]');for(var j=0;j<els.length;j++){var el=els[j];var txt=el.getAttribute('data-'+state.lang);if(txt!==null&&el.tagName!=='INPUT'&&el.tagName!=='TEXTAREA')el.textContent=txt}}
+function backToTest(){showPage('pageTest');renderQuestion()}
+
+function confirmSubmit(){var answered=0;for(var i=0;i<TOTAL_QS;i++){if(state.answers[i]!==null)answered++}var unanswered=TOTAL_QS-answered;document.getElementById('modalSubmitTitle').textContent=_('Submit Test?','Kumpulkan Tes?');document.getElementById('modalSubmitBody').textContent=_('You have answered '+answered+' of '+TOTAL_QS+' questions. '+(unanswered>0?unanswered+' unanswered question(s) will be marked wrong.':'All questions answered!'),'Anda telah menjawab '+answered+' dari '+TOTAL_QS+' soal. '+(unanswered>0?unanswered+' soal yang tidak dijawab akan dianggap salah.':'Semua soal telah dijawab!'));var modal=document.getElementById('modalSubmit');var els=modal.querySelectorAll('[data-en]');for(var j=0;j<els.length;j++){var el=els[j];var txt=el.getAttribute('data-'+state.lang);if(txt!==null&&el.tagName!=='INPUT'&&el.tagName!=='TEXTAREA')el.textContent=txt}modal.classList.add('show')}
+
+function submitTest(){closeModal('modalSubmit');closeModal('modalTimeout');if(state.submitted)return;state.submitted=true;if(state.timerInterval){clearInterval(state.timerInterval);state.timerInterval=null}
+if(state.questionTimerStart!==null){var elapsed=(Date.now()-state.questionTimerStart)/1000;var lastQ=state._prevRenderedQ;if(lastQ!==undefined&&lastQ>=0&&lastQ<TOTAL_QS)state.questionTimings[lastQ]=(state.questionTimings[lastQ]||0)+elapsed;state.questionTimerStart=null}
+var score=0;var details=[];for(var i=0;i<TOTAL_QS;i++){var origIdx=state.qOrder[i];var correctAnswer=QUESTIONS[origIdx].answer;var selected=state.answers[i];var isCorrect=(selected===correctAnswer);if(isCorrect&&selected!==null)score++;details.push({questionIndex:i,origIndex:origIdx,selected:selected,correct:correctAnswer,isCorrect:isCorrect})}
+state.result={score:score,total:TOTAL_QS,details:details};
+var totalTimeSpent=(TIMER_MINUTES*60)-state.timerRemaining;
+var submissionData={name:state.student.name,email:state.student.email,studentId:state.student.studentId,score:score,total:TOTAL_QS,percentage:Math.round((score/TOTAL_QS)*100),date:new Date().toISOString(),answers:state.answers.slice(),qOrder:state.qOrder.slice(),questionTimings:state.questionTimings.slice(),tabSwitchCount:state.tabSwitchCount,answerChanges:state.answerChanges.slice(),totalTimeSpent:totalTimeSpent,sessionStartTime:state.sessionStartTime,userAgent:state.userAgent};
+saveSubmission(submissionData);saveSubmissionToFirestore(submissionData);showPage('pageResult');renderResult()}
+
+function renderResult(){var r=state.result;var pct=Math.round((r.score/r.total)*100);var grade,gradeClass;if(pct>=80){grade=_('Excellent!','Sempurna!');gradeClass='excellent'}else if(pct>=60){grade=_('Good!','Baik!');gradeClass='good'}else if(pct>=40){grade=_('Average','Cukup');gradeClass='average'}else{grade=_('Need Improvement','Perlu Belajar Lagi');gradeClass='low'}
+document.getElementById('resultGradeLabel').textContent=grade;var circle=document.getElementById('resultScoreCircle');circle.className='score-circle '+gradeClass;
+var pf=document.getElementById('resultPassFail');var passed=pct>=60;pf.textContent=passed?(_('✓ PASS','✓ LULUS')):(_('✗ FAIL','✗ TIDAK LULUS'));pf.className='score-pass-fail '+(passed?'pass':'fail');
+document.getElementById('resultScoreSub').textContent=_(r.score+' / '+r.total+' correct',r.score+' / '+r.total+' benar');document.getElementById('resultStudentInfo').innerHTML='<span>'+escapeHtml(state.student.name)+'</span><span>'+escapeHtml(state.student.email)+'</span><span>NIM: '+escapeHtml(state.student.studentId)+'</span>';
+animateScore(circle,pct);
+var container=document.getElementById('resultBreakdown');container.innerHTML='';for(var i=0;i<TOTAL_QS;i++){var d=r.details[i];var origIdx=d.origIndex;var q=QUESTIONS[origIdx];var langData=state.lang==='en'?q.en:q.id;var div=document.createElement('div');div.className='result-question';var statusClass=d.isCorrect?'correct':'wrong';var statusText=d.isCorrect?_('\u2713 Correct','\u2713 Benar'):_('\u2717 Wrong','\u2717 Salah');var mediaHtml='';if(q.image)mediaHtml='<div style="margin:8px 0"><img src="'+q.image+'" style="max-width:100%;max-height:200px;border-radius:8px;border:1px solid var(--border)" onerror="this.style.display=\'none\'"></div>';if(q.video){var vidId=q.video.split('/').pop();mediaHtml='<div style="margin:8px 0"><div class="question-video" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px"><a href="'+q.video+'" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/'+vidId+'/hqdefault.jpg" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;cursor:pointer"><div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:68px;height:48px;background:rgba(0,0,0,0.7);border-radius:12px;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" fill="white" width="32" height="32"><path d="M8 5v14l11-7z"/></svg></div></a></div></div>'}
+var optsHtml='';for(var oi=0;oi<langData.opts.length;oi++){var cls='rq-neutral';var marker='';if(oi===d.correct){cls='rq-correct';marker=' \u2713'}else if(oi===d.selected&&!d.isCorrect){cls='rq-wrong';marker=' \u2717'}optsHtml+='<li class="'+cls+'">'+LETTERS[oi]+'. '+escapeHtml(langData.opts[oi])+marker+'</li>'}
+div.innerHTML='<div class="rq-status '+statusClass+'">'+statusText+'</div>'+mediaHtml+'<div class="rq-text">'+(i+1)+'. '+escapeHtml(langData.q)+'</div><ul class="rq-options">'+optsHtml+'</ul>';container.appendChild(div)}
+var els=document.querySelectorAll('#pageResult [data-en]');for(var j=0;j<els.length;j++){var el=els[j];var txt=el.getAttribute('data-'+state.lang);if(txt!==null&&el.tagName!=='INPUT'&&el.tagName!=='TEXTAREA')el.textContent=txt}}
+
+function animateScore(el,target){var current=0;var duration=1500;var startTime=null;function step(timestamp){if(!startTime)startTime=timestamp;var progress=Math.min((timestamp-startTime)/duration,1);var eased=1-Math.pow(1-progress,3);current=Math.round(eased*target);el.textContent=current;if(progress<1)requestAnimationFrame(step);else el.textContent=target}requestAnimationFrame(step)}
+
+function showAdminLogin(){if(isAdminLoggedIn()){showAdmin();return}document.getElementById('loginError').classList.remove('show');document.getElementById('adminUser').value='';document.getElementById('adminPass').value='';showPage('pageAdminLogin')}
+function backFromAdminLogin(){if(state.student&&!state.submitted)showPage('pageTest');else if(state.result)showPage('pageResult');else showPage('pageRegister')}
+function handleAdminLogin(e){e.preventDefault();var user=document.getElementById('adminUser').value.trim();var pass=document.getElementById('adminPass').value.trim();if(user===ADMIN_CREDENTIALS.username&&pass===ADMIN_CREDENTIALS.password){setAdminSession(true);showAdmin()}else{document.getElementById('loginError').classList.add('show')}return false}
+function adminLogout(){setAdminSession(false);showPage('pageRegister')}
+
+function showAdmin(){if(!isAdminLoggedIn()){document.getElementById('modalUnauthorized').classList.add('show');var els=document.querySelectorAll('#modalUnauthorized [data-en]');for(var i=0;i<els.length;i++){var el=els[i];var txt=el.getAttribute('data-'+state.lang);if(txt!==null&&el.tagName!=='INPUT'&&el.tagName!=='TEXTAREA')el.textContent=txt}return}showPage('pageAdmin');renderAdmin()}
+
+function syncFromCloud(){if(!state.isAdmin)return;var statusEl=document.getElementById('cloudStatus');if(!statusEl)return;statusEl.style.display='block';statusEl.textContent=_('Syncing from cloud...','Menyinkron dari cloud...');statusEl.style.color='var(--text-light)';loadSubmissionsFromFirestore(function(cloudData){if(cloudData&&cloudData.length>0){var localSubs=getSubmissions();var localKeys={};for(var li=0;li<localSubs.length;li++)localKeys[(localSubs[li].studentId||'')+'_'+(localSubs[li].email||'')]=true;var merged=localSubs.slice();var added=0;for(var ci=0;ci<cloudData.length;ci++){var key=(cloudData[ci].studentId||'')+'_'+(cloudData[ci].email||'');if(!localKeys[key]){merged.push(cloudData[ci]);added++}}localStorage.setItem(STORAGE_KEY,JSON.stringify(merged));statusEl.textContent=_('Synced! ('+added+' new, '+merged.length+' total)','Sinkron! ('+added+' baru, '+merged.length+' total)');statusEl.style.color='var(--correct)';renderAdmin(merged)}else if(cloudData!==null&&cloudData.length===0){statusEl.textContent=_('Cloud is empty.','Cloud kosong.');statusEl.style.color='var(--text-light)'}else{statusEl.textContent=_('Cloud sync unavailable.','Sinkron cloud tidak tersedia.');statusEl.style.color='var(--wrong)'}setTimeout(function(){statusEl.style.display='none'},5000)})}
+
+function renderAdmin(externalData){if(!state.isAdmin)return;var syncBtn=document.getElementById('syncCloudBtn');if(syncBtn)syncBtn.style.display=FIREBASE_ENABLED?'inline-block':'none';var subs=externalData||getSubmissions();var tbody=document.getElementById('adminTbody');tbody.innerHTML='';if(subs.length===0){tbody.innerHTML='<tr class="no-data"><td colspan="8">'+_('No submissions yet.','Belum ada pengumpulan.')+'</td></tr>';document.getElementById('adminStats').innerHTML='';document.getElementById('distWrap').innerHTML='';return}
+subs.sort(function(a,b){return new Date(b.date)-new Date(a.date)});var total=subs.length;var scores=subs.map(function(s){return s.percentage||Math.round((s.score/s.total)*100)});var sum=0;for(var si=0;si<scores.length;si++)sum+=scores[si];var avg=Math.round(sum/total);var passCount=0;for(var si=0;si<scores.length;si++){if(scores[si]>=60)passCount++}var passRate=Math.round((passCount/total)*100);var maxScore=Math.max.apply(null,scores);var minScore=Math.min.apply(null,scores);
+document.getElementById('adminStats').innerHTML='<div class="stat-card"><div class="stat-value">'+total+'</div><div class="stat-label">'+_('Total','Total')+'</div></div><div class="stat-card"><div class="stat-value">'+avg+'%</div><div class="stat-label">'+_('Average','Rata-rata')+'</div></div><div class="stat-card"><div class="stat-value">'+passRate+'%</div><div class="stat-label">'+_('Pass Rate','Tingkat Lulus')+'</div></div><div class="stat-card"><div class="stat-value">'+maxScore+'%</div><div class="stat-label">'+_('Highest','Tertinggi')+'</div></div><div class="stat-card"><div class="stat-value">'+minScore+'%</div><div class="stat-label">'+_('Lowest','Terendah')+'</div></div>';
+var dist=[0,0,0,0,0];var distLabels=['0–20','21–40','41–60','61–80','81–100'];for(var si=0;si<scores.length;si++){var s=scores[si];if(s<=20)dist[0]++;else if(s<=40)dist[1]++;else if(s<=60)dist[2]++;else if(s<=80)dist[3]++;else dist[4]++}var maxDist=Math.max.apply(null,dist);var distHtml='<div style="font-size:.82rem;font-weight:700;color:var(--text-light);margin-bottom:8px;">'+_('Score Distribution','Distribusi Nilai')+'</div>';for(var di=0;di<5;di++){var pct=maxDist>0?(dist[di]/maxDist)*100:0;distHtml+='<div class="dist-bar-wrap"><span class="dist-bar-label">'+distLabels[di]+'</span><div class="dist-bar-track"><div class="dist-bar-fill" style="width:'+pct+'%"></div></div><span class="dist-bar-count">'+dist[di]+'</span></div>'}document.getElementById('distWrap').innerHTML=distHtml;
+for(var i=0;i<subs.length;i++){var s=subs[i];var tr=document.createElement('tr');var pct=s.percentage||Math.round((s.score/s.total)*100);var badgeClass=pct>=60?(pct>=80?'badge-high':'badge-mid'):'badge-low';var passed=pct>=60;var resultBadge=passed?'badge-pass':'badge-fail';var resultText=passed?(_('PASS','LULUS')):(_('FAIL','TIDAK LULUS'));var d=new Date(s.date);var dateStr=d.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});tr.innerHTML='<td>'+(i+1)+'</td><td>'+escapeHtml(s.name)+'</td><td>'+escapeHtml(s.studentId)+'</td><td><span class="badge-score '+badgeClass+'">'+s.score+'/'+s.total+'</span></td><td>'+s.score+'</td><td>'+pct+'%</td><td><span class="badge-score '+resultBadge+'">'+resultText+'</span></td><td>'+dateStr+'</td>';tbody.appendChild(tr)}
+var els=document.querySelectorAll('#pageAdmin [data-en]');for(var j=0;j<els.length;j++){var el=els[j];var txt=el.getAttribute('data-'+state.lang);if(txt!==null&&el.tagName!=='INPUT'&&el.tagName!=='TEXTAREA')el.textContent=txt}}
+
+function exportCSV(){if(!state.isAdmin){showUnauthorizedMsg();return}var subs=getSubmissions();if(subs.length===0){alert(_('No data to export.','Tidak ada data untuk diekspor.'));return}
+var csv='\uFEFF';var headers=_(['No','Name','NIM','Score','Total','Percentage','Result','Date'],['No','Nama','NIM','Skor','Total','Persentase','Hasil','Tanggal']);csv=headers.join(',')+'\n';for(var i=0;i<subs.length;i++){var s=subs[i];var pct=s.percentage||Math.round((s.score/s.total)*100);var d=new Date(s.date);var passed=pct>=60;var result=passed?'PASS':'FAIL';csv+=(i+1)+',"'+(s.name||'').replace(/"/g,'""')+'","'+(s.studentId||'').replace(/"/g,'""')+'",'+s.score+','+s.total+','+pct+','+result+',"'+d.toISOString()+'"\n'}
+var blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});var link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='sc_quiz_scores_'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(link);link.click();document.body.removeChild(link);URL.revokeObjectURL(link.href)}
+
+function confirmClearData(){if(!state.isAdmin){showUnauthorizedMsg();return}document.getElementById('modalClear').classList.add('show')}
+function clearAllData(){closeModal('modalClear');localStorage.removeItem(STORAGE_KEY);if(FIREBASE_ENABLED&&FIRESTORE_DB){FIRESTORE_DB.collection('sc_submissions').get().then(function(s){var batch=FIRESTORE_DB.batch();s.forEach(function(doc){batch.delete(doc.ref)});return batch.commit()}).catch(function(e){console.warn('Firestore clear failed:',e)})}renderAdmin()}
+function showUnauthorizedMsg(){document.getElementById('modalUnauthorized').classList.add('show');var els=document.querySelectorAll('#modalUnauthorized [data-en]');for(var i=0;i<els.length;i++){var el=els[i];var txt=el.getAttribute('data-'+state.lang);if(txt!==null&&el.tagName!=='INPUT'&&el.tagName!=='TEXTAREA')el.textContent=txt}}
+
+initTheme();if(isAdminLoggedIn())setAdminSession(true);setLang('id');
+document.addEventListener('visibilitychange',function(){if(state.sessionStartTime&&!state.submitted){if(document.hidden)state.tabSwitchCount++}});
+</script>
+</body>
+</html>
